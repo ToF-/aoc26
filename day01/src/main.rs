@@ -23,6 +23,9 @@ fn main() {
     records.sort_by(| (id_a,count_a), (id_b,count_b) |
         count_b.cmp(&count_a)
     );
+    let n = records.len();
     let (a,b,c) = (records[0].0, records[1].0, records[2].0);
-    println!("{} * {} * {}  = {}", a, b, c, a*b*c);
+    let (d,e,f) = (records[n-1].0, records[n-2].0, records[n-3].0);
+    println!("the three ids that appear most often: {} * {} * {}  = {}", a, b, c, a*b*c);
+    println!("the three ids that appear least often: {} * {} * {}  = {}", d, e, f, d*e*f);
 }
