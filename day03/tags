@@ -4,9 +4,16 @@
 !_TAG_PROGRAM_NAME	Exuberant Ctags	//
 !_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
 !_TAG_PROGRAM_VERSION	5.8	//
+Coords	/Users/christophethibaut/Coding/aoc26/day03/src/main.rs	/^type Coords = (i64, i64);$/;"	T
 N	/Users/christophethibaut/Coding/aoc26/day03/src/main.rs	/^const N: usize = 141;$/;"	c
 main	/Users/christophethibaut/Coding/aoc26/day03/src/main.rs	/^fn main() {$/;"	f
+map_at	/Users/christophethibaut/Coding/aoc26/day03/src/main.rs	/^fn map_at(map: &Vec<Vec<bool>>, coords: Coords, n: usize) -> bool {$/;"	f
 read_map	/Users/christophethibaut/Coding/aoc26/day03/src/main.rs	/^fn read_map(contents: &str, n: usize) -> Vec<Vec<bool>> {$/;"	f
 read_puzzle_input	/Users/christophethibaut/Coding/aoc26/day03/src/main.rs	/^fn read_puzzle_input(path: &str) -> Vec<Vec<bool>> {$/;"	f
+rotated_squares	/Users/christophethibaut/Coding/aoc26/day03/src/main.rs	/^fn rotated_squares(map: Vec<Vec<bool>>, n: usize) -> usize {$/;"	f
+square_coords	/Users/christophethibaut/Coding/aoc26/day03/src/main.rs	/^fn square_coords(coords: Coords, dx: i64, dy: i64) -> Vec<Coords> {$/;"	f
 squares	/Users/christophethibaut/Coding/aoc26/day03/src/main.rs	/^fn squares(map: Vec<Vec<bool>>, n: usize) -> usize {$/;"	f
+test_puzzle_part_1	/Users/christophethibaut/Coding/aoc26/day03/src/main.rs	/^    fn test_puzzle_part_1() {$/;"	f
+test_puzzle_part_2	/Users/christophethibaut/Coding/aoc26/day03/src/main.rs	/^    fn test_puzzle_part_2() {$/;"	f
 test_some_samples	/Users/christophethibaut/Coding/aoc26/day03/src/main.rs	/^    fn test_some_samples() {$/;"	f
+translate	/Users/christophethibaut/Coding/aoc26/day03/src/main.rs	/^fn translate(point: Coords, delta: Coords) -> Coords {$/;"	f
