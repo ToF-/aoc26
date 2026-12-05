@@ -1,0 +1,14 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_PROGRAM_AUTHOR	Darren Hiebert	/dhiebert@users.sourceforge.net/
+!_TAG_PROGRAM_NAME	Exuberant Ctags	//
+!_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
+!_TAG_PROGRAM_VERSION	5.8	//
+COLOR_MAX	/Users/tof/Coding/aoc26/day02/src/main.rs	/^const COLOR_MAX: i32 = 6;$/;"	c
+color_to_i32	/Users/tof/Coding/aoc26/day02/src/main.rs	/^fn color_to_i32(color: char) -> i32 {$/;"	f
+distance	/Users/tof/Coding/aoc26/day02/src/main.rs	/^fn distance(origin: i32, destination: i32) -> i32 {$/;"	f
+main	/Users/tof/Coding/aoc26/day02/src/main.rs	/^fn main() {$/;"	f
+read_puzzle_input	/Users/tof/Coding/aoc26/day02/src/main.rs	/^fn read_puzzle_input(path: &str) -> String {$/;"	f
+some_sample_tests	/Users/tof/Coding/aoc26/day02/src/main.rs	/^    fn some_sample_tests() {$/;"	f
+total_distance_for_program	/Users/tof/Coding/aoc26/day02/src/main.rs	/^fn total_distance_for_program(program: &str) -> i32 {$/;"	f
+total_distance_for_rearranged_program	/Users/tof/Coding/aoc26/day02/src/main.rs	/^fn total_distance_for_rearranged_program(program: &str) -> i32 {$/;"	f
