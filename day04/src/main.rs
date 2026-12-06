@@ -1,3 +1,4 @@
+use std::fs;
 #[repr(usize)]
 #[derive(Clone, Copy, Debug)]
 enum Color {
@@ -43,7 +44,7 @@ impl Color {
     }
 }
 
-#[derive(Debug, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 struct BarCode {
     colors: Vec<Color>,
 }
@@ -71,7 +72,7 @@ impl BarCode {
 
     fn first() -> Self {
         let colors: Vec<Color> = vec![Color::Red];
-        Self { colors, }
+        Self { colors }
     }
 
     fn from_usize(n: usize) -> Self {
@@ -126,9 +127,59 @@ impl BarCode {
         }
         result
     }
+    fn len(&self) -> usize {
+        self.colors.len()
+    }
+
+    fn matcher(&self) -> Self {
+        let mut result = Vec::new();
+        let mut candidate = Self::first();
+        while candidate.len() <= self.len() {
+            let colors = candidate
+                .colors()
+                .iter()
+                .cycle()
+                .take(self.len())
+                .copied()
+                .collect::<Vec<Color>>();
+            let matcher = Self { colors };
+            if matcher.matches(&self) {
+                result.push(candidate.clone());
+            };
+            candidate = candidate.next()
+        }
+        if result.is_empty() {
+            panic!("cannot find a bar code");
+        }
+        result.sort_by(|a, b| a.len().cmp(&b.len()));
+        result[0].clone()
+    }
+}
+const MAX_TRIAL: usize = 10000000000;
+
+fn read_puzzle_input(path: &str) -> Vec<String> {
+    let contents: String = fs::read_to_string(path).expect(&format!("can't read file {}", path));
+    contents
+        .lines()
+        .map(|line| line.trim().to_string())
+        .collect()
+}
+
+fn solve_puzzle_part_1(lines: Vec<String>) -> usize {
+    let mut total: usize = 0;
+    for line in lines {
+        let bar_code = BarCode::from_string(&line);
+        let matcher = bar_code.matcher();
+        total += matcher.len()
+    }
+    total
 }
 fn main() {
-    println!("Hello, world!");
+    let lines = read_puzzle_input("testdata/input.txt");
+    println!(
+        "total  number of required instructions is {}",
+        solve_puzzle_part_1(lines)
+    );
 }
 
 #[cfg(test)]
@@ -144,9 +195,28 @@ mod tests {
     }
     #[test]
     fn next_bar_code() {
-        assert_eq!(BarCode::from_string("ovyo"), BarCode::from_string("ovyr").next());
+        assert_eq!(BarCode::from_string("rr"), BarCode::from_string("v").next());
+        assert_eq!(
+            BarCode::from_string("ovyo"),
+            BarCode::from_string("ovyr").next()
+        );
         assert_eq!(BarCode::from_string("o"), BarCode::first().next());
-        assert_eq!(BarCode::from_string("orr"), BarCode::from_string("vv").next());
-        assert_eq!(BarCode::from_string("oro"), BarCode::from_string("orr").next());
+        assert_eq!(
+            BarCode::from_string("orr"),
+            BarCode::from_string("vv").next()
+        );
+        assert_eq!(
+            BarCode::from_string("oro"),
+            BarCode::from_string("orr").next()
+        );
+    }
+    #[test]
+    fn finding_matcher() {
+        let result = BarCode::from_string("o??v???y").matcher();
+        assert_eq!(BarCode::from_string("oryvr"), result);
+        let result = BarCode::from_string("??bg?v??").matcher();
+        assert_eq!(BarCode::from_string("ovbg"), result);
+        let result = BarCode::from_string("??b?????").matcher();
+        assert_eq!(BarCode::from_string("b"), result);
     }
 }
