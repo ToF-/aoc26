@@ -4,12 +4,17 @@
 !_TAG_PROGRAM_NAME	Exuberant Ctags	//
 !_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
 !_TAG_PROGRAM_VERSION	5.8	//
-BarCode	/Users/tof/Coding/aoc26/day04/src/main.rs	/^struct BarCode {$/;"	s
-Color	/Users/tof/Coding/aoc26/day04/src/main.rs	/^enum Color {$/;"	g
-colors	/Users/tof/Coding/aoc26/day04/src/main.rs	/^    fn colors(&self) -> Vec<Color> {$/;"	f
-eq	/Users/tof/Coding/aoc26/day04/src/main.rs	/^    fn eq(&self, other: &Self) -> bool {$/;"	f
-from_string	/Users/tof/Coding/aoc26/day04/src/main.rs	/^    fn from_string(s: &str) -> Self {$/;"	f
-main	/Users/tof/Coding/aoc26/day04/src/main.rs	/^fn main() {$/;"	f
-matches	/Users/tof/Coding/aoc26/day04/src/main.rs	/^    fn matches(&self, other: &Self) -> bool {$/;"	f
-next	/Users/tof/Coding/aoc26/day04/src/main.rs	/^    fn next(&self) -> Self {$/;"	f
-simple_matchers	/Users/tof/Coding/aoc26/day04/src/main.rs	/^    fn simple_matchers() {$/;"	f
+BarCode	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^struct BarCode {$/;"	s
+Color	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^enum Color {$/;"	g
+MAX_COLOR	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^const MAX_COLOR: usize = 6;$/;"	c
+colors	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn colors(&self) -> Vec<Color> {$/;"	f
+eq	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn eq(&self, other: &Self) -> bool {$/;"	f
+first	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn first() -> Self {$/;"	f
+from_string	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn from_string(s: &str) -> Self {$/;"	f
+from_usize	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn from_usize(n: usize) -> Self {$/;"	f
+main	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^fn main() {$/;"	f
+matches	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn matches(&self, other: &Self) -> bool {$/;"	f
+next	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn next(&self) -> Self {$/;"	f
+next_bar_code	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn next_bar_code() {$/;"	f
+simple_matchers	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn simple_matchers() {$/;"	f
+to_usize	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn to_usize(&self) -> usize {$/;"	f

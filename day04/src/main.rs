@@ -30,12 +30,25 @@ impl Color {
             Self::Any => Self::Any,
         }
     }
+    fn from_usize(n: usize) -> Self {
+        match n {
+            0 => Self::Red,
+            1 => Self::Orange,
+            2 => Self::Yellow,
+            3 => Self::Green,
+            4 => Self::Blue,
+            5 => Self::Violet,
+            _ => panic!("illegal usize for color"),
+        }
+    }
 }
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 struct BarCode {
     colors: Vec<Color>,
 }
+
+const MAX_COLOR: usize = 6;
 
 impl BarCode {
     fn from_string(s: &str) -> Self {
@@ -52,8 +65,42 @@ impl BarCode {
                 _ => panic!("illegal entry"),
             };
             colors.push(color)
-        };
+        }
         Self { colors }
+    }
+
+    fn first() -> Self {
+        let colors: Vec<Color> = vec![Color::Red];
+        Self { colors, }
+    }
+
+    fn from_usize(n: usize) -> Self {
+        let mut dividend = n;
+        let mut colors: Vec<Color> = Vec::new();
+        if dividend == 0 {
+            return Self::first();
+        };
+        while dividend > 0 {
+            let digit = dividend % MAX_COLOR;
+            let color = Color::from_usize(digit);
+            colors.insert(0, color);
+            dividend /= MAX_COLOR;
+        }
+        Self { colors }
+    }
+
+    fn to_usize(&self) -> usize {
+        let mut result = 0;
+        for color in self.colors.iter() {
+            let value = *color as usize;
+            result = result * 6 + value;
+        }
+        result
+    }
+
+    fn next(&self) -> Self {
+        let value = self.to_usize();
+        Self::from_usize(value + 1)
     }
 
     fn colors(&self) -> Vec<Color> {
@@ -66,18 +113,23 @@ impl BarCode {
         if self_colors.is_empty() {
             return other_colors.is_empty();
         }
-        let self_colors = self.colors().iter().cycle().take(other_colors.len()).copied().collect::<Vec<Color>>();
+        let self_colors = self
+            .colors()
+            .iter()
+            .cycle()
+            .take(other_colors.len())
+            .copied()
+            .collect::<Vec<Color>>();
         let mut result = true;
         for i in 0..other_colors.len() {
             result &= self_colors[i] == other_colors[i];
-        };
+        }
         result
     }
 }
 fn main() {
     println!("Hello, world!");
 }
-
 
 #[cfg(test)]
 mod tests {
@@ -86,8 +138,15 @@ mod tests {
     #[test]
     fn simple_matchers() {
         assert!(BarCode::from_string("ovyvo").matches(&BarCode::from_string("o??v???y")));
-        assert!(! BarCode::from_string("o").matches(&BarCode::from_string("o??v???y")));
-        assert!(! BarCode::from_string("bg").matches(&BarCode::from_string("??bg?v??")));
+        assert!(!BarCode::from_string("o").matches(&BarCode::from_string("o??v???y")));
+        assert!(!BarCode::from_string("bg").matches(&BarCode::from_string("??bg?v??")));
         assert!(BarCode::from_string("bvbg").matches(&BarCode::from_string("??bg?v??")));
+    }
+    #[test]
+    fn next_bar_code() {
+        assert_eq!(BarCode::from_string("ovyo"), BarCode::from_string("ovyr").next());
+        assert_eq!(BarCode::from_string("o"), BarCode::first().next());
+        assert_eq!(BarCode::from_string("orr"), BarCode::from_string("vv").next());
+        assert_eq!(BarCode::from_string("oro"), BarCode::from_string("orr").next());
     }
 }
