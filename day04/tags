@@ -7,20 +7,24 @@
 BarCode	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^struct BarCode {$/;"	s
 Color	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^enum Color {$/;"	g
 MAX_COLOR	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^const MAX_COLOR: usize = 6;$/;"	c
-MAX_TRIAL	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^const MAX_TRIAL: usize = 10000000000;$/;"	c
 colors	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn colors(&self) -> Vec<Color> {$/;"	f
+computing_next_value	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn computing_next_value() {$/;"	f
 eq	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn eq(&self, other: &Self) -> bool {$/;"	f
 finding_matcher	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn finding_matcher() {$/;"	f
 first	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn first() -> Self {$/;"	f
-from_string	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn from_string(s: &str) -> Self {$/;"	f
 from_usize	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn from_usize(n: usize) -> Self {$/;"	f
 len	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn len(&self) -> usize {$/;"	f
 main	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^fn main() {$/;"	f
 matcher	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn matcher(&self) -> Self {$/;"	f
 matches	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn matches(&self, other: &Self) -> bool {$/;"	f
+new	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn new(s: &str) -> Self {$/;"	f
 next	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn next(&self) -> Self {$/;"	f
 next_bar_code	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn next_bar_code() {$/;"	f
+next_value	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^fn next_value(n: usize) -> usize {$/;"	f
+pretty_print	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn pretty_print(&self) -> String {$/;"	f
+puzzle_part_1	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn puzzle_part_1() {$/;"	f
 read_puzzle_input	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^fn read_puzzle_input(path: &str) -> Vec<String> {$/;"	f
 simple_matchers	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn simple_matchers() {$/;"	f
 solve_puzzle_part_1	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^fn solve_puzzle_part_1(lines: Vec<String>) -> usize {$/;"	f
+to_char	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn to_char(&self) -> char {$/;"	f
 to_usize	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn to_usize(&self) -> usize {$/;"	f

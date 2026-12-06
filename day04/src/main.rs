@@ -2,20 +2,20 @@ use std::fs;
 #[repr(usize)]
 #[derive(Clone, Copy, Debug)]
 enum Color {
-    Red = 0,
-    Orange = 1,
-    Yellow = 2,
-    Green = 3,
-    Blue = 4,
-    Violet = 5,
-    Any = 6,
+    Any = 0,
+    Red = 1,
+    Orange = 2,
+    Yellow = 3,
+    Green = 4,
+    Blue = 5,
+    Violet = 6,
 }
 
 impl PartialEq for Color {
     fn eq(&self, other: &Self) -> bool {
         let a = *self as usize;
         let b = *other as usize;
-        a == 6 || b == 6 || a == b
+        a == 0 || b == 0 || a == b
     }
 }
 
@@ -33,13 +33,25 @@ impl Color {
     }
     fn from_usize(n: usize) -> Self {
         match n {
-            0 => Self::Red,
-            1 => Self::Orange,
-            2 => Self::Yellow,
-            3 => Self::Green,
-            4 => Self::Blue,
-            5 => Self::Violet,
+            0 => Self::Any,
+            1 => Self::Red,
+            2 => Self::Orange,
+            3 => Self::Yellow,
+            4 => Self::Green,
+            5 => Self::Blue,
+            6 => Self::Violet,
             _ => panic!("illegal usize for color"),
+        }
+    }
+    fn to_char(&self) -> char {
+        match self {
+            Self::Red => 'r',
+            Self::Orange => 'o',
+            Self::Yellow => 'y',
+            Self::Green => 'g',
+            Self::Blue => 'b',
+            Self::Violet => 'v',
+            Self::Any => '?',
         }
     }
 }
@@ -52,7 +64,7 @@ struct BarCode {
 const MAX_COLOR: usize = 6;
 
 impl BarCode {
-    fn from_string(s: &str) -> Self {
+    fn new(s: &str) -> Self {
         let mut colors = Vec::new();
         for ch in s.chars() {
             let color = match ch {
@@ -70,6 +82,14 @@ impl BarCode {
         Self { colors }
     }
 
+    fn pretty_print(&self) -> String {
+        let mut result = String::new();
+        for color in self.colors() {
+            result.push(color.to_char())
+        };
+        result
+    }
+
     fn first() -> Self {
         let colors: Vec<Color> = vec![Color::Red];
         Self { colors }
@@ -82,10 +102,10 @@ impl BarCode {
             return Self::first();
         };
         while dividend > 0 {
-            let digit = dividend % MAX_COLOR;
+            let digit = dividend % 10;
             let color = Color::from_usize(digit);
             colors.insert(0, color);
-            dividend /= MAX_COLOR;
+            dividend /= 10;
         }
         Self { colors }
     }
@@ -94,14 +114,13 @@ impl BarCode {
         let mut result = 0;
         for color in self.colors.iter() {
             let value = *color as usize;
-            result = result * 6 + value;
+            result = result * 10 + value;
         }
         result
     }
 
     fn next(&self) -> Self {
-        let value = self.to_usize();
-        Self::from_usize(value + 1)
+        Self::from_usize(next_value(self.to_usize()))
     }
 
     fn colors(&self) -> Vec<Color> {
@@ -132,7 +151,6 @@ impl BarCode {
     }
 
     fn matcher(&self) -> Self {
-        let mut result = Vec::new();
         let mut candidate = Self::first();
         while candidate.len() <= self.len() {
             let colors = candidate
@@ -144,18 +162,23 @@ impl BarCode {
                 .collect::<Vec<Color>>();
             let matcher = Self { colors };
             if matcher.matches(&self) {
-                result.push(candidate.clone());
+                return candidate.clone()
             };
             candidate = candidate.next()
         }
-        if result.is_empty() {
-            panic!("cannot find a bar code");
-        }
-        result.sort_by(|a, b| a.len().cmp(&b.len()));
-        result[0].clone()
+        panic!("cannot find a bar code");
     }
 }
-const MAX_TRIAL: usize = 10000000000;
+
+fn next_value(n: usize) -> usize {
+    let unit = n % 10;
+    let tens = n / 10;
+    if unit < MAX_COLOR {
+        tens * 10 + unit + 1
+    } else {
+        next_value(tens) * 10 + 1
+    }
+}
 
 fn read_puzzle_input(path: &str) -> Vec<String> {
     let contents: String = fs::read_to_string(path).expect(&format!("can't read file {}", path));
@@ -168,8 +191,9 @@ fn read_puzzle_input(path: &str) -> Vec<String> {
 fn solve_puzzle_part_1(lines: Vec<String>) -> usize {
     let mut total: usize = 0;
     for line in lines {
-        let bar_code = BarCode::from_string(&line);
+        let bar_code = BarCode::new(&line);
         let matcher = bar_code.matcher();
+        println!("{} : {}", line, &matcher.pretty_print());
         total += matcher.len()
     }
     total
@@ -188,35 +212,33 @@ mod tests {
 
     #[test]
     fn simple_matchers() {
-        assert!(BarCode::from_string("ovyvo").matches(&BarCode::from_string("o??v???y")));
-        assert!(!BarCode::from_string("o").matches(&BarCode::from_string("o??v???y")));
-        assert!(!BarCode::from_string("bg").matches(&BarCode::from_string("??bg?v??")));
-        assert!(BarCode::from_string("bvbg").matches(&BarCode::from_string("??bg?v??")));
+        assert!(BarCode::new("ovyvo").matches(&BarCode::new("o??v???y")));
+        assert!(!BarCode::new("o").matches(&BarCode::new("o??v???y")));
+        assert!(!BarCode::new("bg").matches(&BarCode::new("??bg?v??")));
+        assert!(BarCode::new("bvbg").matches(&BarCode::new("??bg?v??")));
+    }
+    #[test]
+    fn computing_next_value() {
+        assert_eq!(2, next_value(1));
+        assert_eq!(6, next_value(5));
+        assert_eq!(11, next_value(6));
+        assert_eq!(1111, next_value(666));
     }
     #[test]
     fn next_bar_code() {
-        assert_eq!(BarCode::from_string("rr"), BarCode::from_string("v").next());
-        assert_eq!(
-            BarCode::from_string("ovyo"),
-            BarCode::from_string("ovyr").next()
-        );
-        assert_eq!(BarCode::from_string("o"), BarCode::first().next());
-        assert_eq!(
-            BarCode::from_string("orr"),
-            BarCode::from_string("vv").next()
-        );
-        assert_eq!(
-            BarCode::from_string("oro"),
-            BarCode::from_string("orr").next()
-        );
+        assert_eq!("o", BarCode::new("r").next().pretty_print());
+        assert_eq!("rr", BarCode::new("v").next().pretty_print());
+        assert_eq!("grrr", BarCode::new("yvvv").next().pretty_print());
     }
     #[test]
     fn finding_matcher() {
-        let result = BarCode::from_string("o??v???y").matcher();
-        assert_eq!(BarCode::from_string("oryvr"), result);
-        let result = BarCode::from_string("??bg?v??").matcher();
-        assert_eq!(BarCode::from_string("ovbg"), result);
-        let result = BarCode::from_string("??b?????").matcher();
-        assert_eq!(BarCode::from_string("b"), result);
+        assert_eq!("oryvr", BarCode::new("o??v???y").matcher().pretty_print());
+        assert_eq!("rvbg", BarCode::new("??bg?v??").matcher().pretty_print());
+        assert_eq!("b", BarCode::new("??b?????").matcher().pretty_print());
+        assert_eq!("r", BarCode::new("???").matcher().pretty_print());
+    }
+    #[test]
+    fn puzzle_part_1() {
+        assert_eq!(8078, solve_puzzle_part_1(read_puzzle_input("testdata/input.txt")));
     }
 }
