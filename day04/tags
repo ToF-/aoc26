@@ -7,24 +7,19 @@
 BarCode	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^struct BarCode {$/;"	s
 Color	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^enum Color {$/;"	g
 MAX_COLOR	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^const MAX_COLOR: usize = 6;$/;"	c
-colors	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn colors(&self) -> Vec<Color> {$/;"	f
-computing_next_value	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn computing_next_value() {$/;"	f
-eq	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn eq(&self, other: &Self) -> bool {$/;"	f
-finding_matcher	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn finding_matcher() {$/;"	f
-first	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn first() -> Self {$/;"	f
-from_usize	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn from_usize(n: usize) -> Self {$/;"	f
-len	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn len(&self) -> usize {$/;"	f
+Sequence	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^type Sequence = Vec<Color>;$/;"	T
+find_instructions	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn find_instructions(&self) -> Option<Vec<Color>> {$/;"	f
+find_sequence	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn find_sequence(&self, len: usize) -> Option<Sequence> {$/;"	f
+finding_a_simple_sequence	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn finding_a_simple_sequence() {$/;"	f
+finding_solution_to_part_1	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn finding_solution_to_part_1() {$/;"	f
+finding_solution_to_part_2	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn finding_solution_to_part_2() {$/;"	f
 main	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^fn main() {$/;"	f
-matcher	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn matcher(&self) -> Self {$/;"	f
-matches	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn matches(&self, other: &Self) -> bool {$/;"	f
 new	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn new(s: &str) -> Self {$/;"	f
-next	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn next(&self) -> Self {$/;"	f
-next_bar_code	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn next_bar_code() {$/;"	f
-next_value	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^fn next_value(n: usize) -> usize {$/;"	f
+new_sequence	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^fn new_sequence(len: usize) -> Sequence {$/;"	f
 pretty_print	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn pretty_print(&self) -> String {$/;"	f
-puzzle_part_1	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn puzzle_part_1() {$/;"	f
+pretty_print	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^fn pretty_print(sequence: &Sequence) -> String {$/;"	f
+printing_a_newly_created_barcode	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn printing_a_newly_created_barcode() {$/;"	f
 read_puzzle_input	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^fn read_puzzle_input(path: &str) -> Vec<String> {$/;"	f
-simple_matchers	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn simple_matchers() {$/;"	f
 solve_puzzle_part_1	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^fn solve_puzzle_part_1(lines: Vec<String>) -> usize {$/;"	f
+solve_puzzle_part_2	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^fn solve_puzzle_part_2(lines: Vec<String>) -> usize {$/;"	f
 to_char	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn to_char(&self) -> char {$/;"	f
-to_usize	/Users/christophethibaut/Coding/aoc26/day04/src/main.rs	/^    fn to_usize(&self) -> usize {$/;"	f
