@@ -4,23 +4,19 @@
 !_TAG_PROGRAM_NAME	Exuberant Ctags	//
 !_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
 !_TAG_PROGRAM_VERSION	5.8	//
-MAX_BUTTON	/Users/tof/Coding/aoc26/day05/src/main.rs	/^const MAX_BUTTON: usize = 9;$/;"	c
-Value	/Users/tof/Coding/aoc26/day05/src/main.rs	/^type Value = usize;$/;"	T
-change_digit	/Users/tof/Coding/aoc26/day05/src/main.rs	/^fn change_digit(value: Value, from: Value, to: Value) -> Value {$/;"	f
-change_digit_stop_at_zero	/Users/tof/Coding/aoc26/day05/src/main.rs	/^fn change_digit_stop_at_zero(value: Value, from: Value, to: Value) -> Value {$/;"	f
-changing_digit	/Users/tof/Coding/aoc26/day05/src/main.rs	/^    fn changing_digit() {$/;"	f
-computing_permutations	/Users/tof/Coding/aoc26/day05/src/main.rs	/^    fn computing_permutations() {$/;"	f
-convert_octal	/Users/tof/Coding/aoc26/day05/src/main.rs	/^fn convert_octal(value: Value) -> Value {$/;"	f
-converting_to_octal	/Users/tof/Coding/aoc26/day05/src/main.rs	/^    fn converting_to_octal() {$/;"	f
-finding_a_combo_for_some_numbers	/Users/tof/Coding/aoc26/day05/src/main.rs	/^    fn finding_a_combo_for_some_numbers() {$/;"	f
-label	/Users/tof/Coding/aoc26/day05/src/main.rs	/^fn label(button: usize) -> String {$/;"	f
-main	/Users/tof/Coding/aoc26/day05/src/main.rs	/^fn main() {$/;"	f
-obtainable	/Users/tof/Coding/aoc26/day05/src/main.rs	/^fn obtainable(number: usize) -> Option<Vec<usize>> {$/;"	f
-permutations	/Users/tof/Coding/aoc26/day05/src/main.rs	/^fn permutations() -> Vec<Vec<usize>> {$/;"	f
-press	/Users/tof/Coding/aoc26/day05/src/main.rs	/^fn press(button: usize, value: Value) -> Value {$/;"	f
-press_combo	/Users/tof/Coding/aoc26/day05/src/main.rs	/^fn press_combo(buttons: &Vec<usize>) -> Value {$/;"	f
-pressing_button	/Users/tof/Coding/aoc26/day05/src/main.rs	/^    fn pressing_button() {$/;"	f
-print_combo	/Users/tof/Coding/aoc26/day05/src/main.rs	/^fn print_combo(combo: &Vec<usize>) -> String {$/;"	f
-solving_part_1_puzzle	/Users/tof/Coding/aoc26/day05/src/main.rs	/^    fn solving_part_1_puzzle() {$/;"	f
-solving_part_2_puzzle	/Users/tof/Coding/aoc26/day05/src/main.rs	/^    fn solving_part_2_puzzle() {$/;"	f
-sum_obtainable_numbers	/Users/tof/Coding/aoc26/day05/src/main.rs	/^fn sum_obtainable_numbers(limit: Value) -> Value {$/;"	f
+MAX_BUTTON	/Users/christophethibaut/Coding/aoc26/day05/src/main.rs	/^const MAX_BUTTON: usize = 9;$/;"	c
+Value	/Users/christophethibaut/Coding/aoc26/day05/src/main.rs	/^type Value = usize;$/;"	T
+change_digit	/Users/christophethibaut/Coding/aoc26/day05/src/main.rs	/^fn change_digit(value: Value, from: Value, to: Value) -> Value {$/;"	f
+change_digit_stop_at_zero	/Users/christophethibaut/Coding/aoc26/day05/src/main.rs	/^fn change_digit_stop_at_zero(value: Value, from: Value, to: Value) -> Value {$/;"	f
+changing_digit	/Users/christophethibaut/Coding/aoc26/day05/src/main.rs	/^    fn changing_digit() {$/;"	f
+convert_octal	/Users/christophethibaut/Coding/aoc26/day05/src/main.rs	/^fn convert_octal(value: Value) -> Value {$/;"	f
+converting_to_octal	/Users/christophethibaut/Coding/aoc26/day05/src/main.rs	/^    fn converting_to_octal() {$/;"	f
+label	/Users/christophethibaut/Coding/aoc26/day05/src/main.rs	/^fn label(button: usize) -> String {$/;"	f
+main	/Users/christophethibaut/Coding/aoc26/day05/src/main.rs	/^fn main() {$/;"	f
+press	/Users/christophethibaut/Coding/aoc26/day05/src/main.rs	/^fn press(button: usize, value: Value) -> Value {$/;"	f
+press_combo	/Users/christophethibaut/Coding/aoc26/day05/src/main.rs	/^fn press_combo(buttons: &Vec<usize>) -> Value {$/;"	f
+pressing_button	/Users/christophethibaut/Coding/aoc26/day05/src/main.rs	/^    fn pressing_button() {$/;"	f
+print_combo	/Users/christophethibaut/Coding/aoc26/day05/src/main.rs	/^fn print_combo(combo: &Vec<usize>) -> String {$/;"	f
+solving_part_1_puzzle	/Users/christophethibaut/Coding/aoc26/day05/src/main.rs	/^    fn solving_part_1_puzzle() {$/;"	f
+solving_part_2_puzzle	/Users/christophethibaut/Coding/aoc26/day05/src/main.rs	/^    fn solving_part_2_puzzle() {$/;"	f
+sum_obtainable_numbers	/Users/christophethibaut/Coding/aoc26/day05/src/main.rs	/^fn sum_obtainable_numbers(limit: Value, max_op: usize) -> Value {$/;"	f

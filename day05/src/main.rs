@@ -1,3 +1,5 @@
+use std::collections::HashSet;
+use std::collections::VecDeque;
 type Value = usize;
 
 fn change_digit_stop_at_zero(value: Value, from: Value, to: Value) -> Value {
@@ -81,49 +83,28 @@ fn print_combo(combo: &Vec<usize>) -> String {
 }
 const MAX_BUTTON: usize = 9;
 
-fn permutations() -> Vec<Vec<usize>> {
-    let mut result: Vec<Vec<usize>> = Vec::new();
-    for i in (0..MAX_BUTTON) {
-        result.push(vec![i]);
-    }
-    for i in (0..MAX_BUTTON) {
-        for j in (0..MAX_BUTTON) {
-            result.push(vec![i, j]);
-        }
-    }
-    for i in (0..MAX_BUTTON) {
-        for j in (0..MAX_BUTTON) {
-            for k in (0..MAX_BUTTON) {
-                result.push(vec![i, j, k]);
+fn sum_obtainable_numbers(limit: Value, max_op: usize) -> Value {
+    let mut numbers: HashSet<Value> = HashSet::new();
+    let mut queue: VecDeque<(Value, usize)> = VecDeque::new();
+    queue.push_back((0, 0));
+    while let Some((n, nb_op)) = queue.pop_front() {
+        if nb_op < max_op {
+            for button in 0..MAX_BUTTON {
+                let m = press(button, n);
+                if m != n && !numbers.contains(&m) && m < limit {
+                    println!("{} {} [{}] → {}", n, label(button), nb_op + 1, m);
+                    queue.push_back((m, nb_op + 1));
+                    let _ = numbers.insert(m);
+                }
             }
         }
     }
-    result
-}
-
-fn obtainable(number: usize) -> Option<Vec<usize>> {
-    let permutations = permutations();
-    for combo in permutations.iter() {
-        if press_combo(combo) == number {
-            return Some(combo.clone());
-        }
-    }
-    None
-}
-
-fn sum_obtainable_numbers(limit: Value) -> Value {
-    let mut sum = 0;
-    for number in (1..=limit) {
-        if let Some(combo) = obtainable(number) {
-            println!("{}", print_combo(&combo));
-            sum += number
-        };
-    }
-    sum
+    numbers.iter().sum()
 }
 
 fn main() {
-    println!("Hello, world!");
+    println!("{}", sum_obtainable_numbers(1000, 3));
+    println!("{}", sum_obtainable_numbers(10000, 100));
 }
 
 #[cfg(test)]
@@ -155,21 +136,11 @@ mod tests {
         assert_eq!(100, press(8, 64));
     }
     #[test]
-    fn computing_permutations() {
-        assert_eq!(9 + 9 * 9 + 9 * 9 * 9, permutations().len());
-    }
-    #[test]
-    fn finding_a_combo_for_some_numbers() {
-        assert!(obtainable(179).is_some());
-        assert!(obtainable(1).is_some());
-        assert!(obtainable(100).is_none());
-    }
-    #[test]
     fn solving_part_1_puzzle() {
-        assert_eq!(23444, sum_obtainable_numbers(999))
+        assert_eq!(23444, sum_obtainable_numbers(1000, 3))
     }
     #[test]
     fn solving_part_2_puzzle() {
-        assert_eq!(23444, sum_obtainable_numbers(9999))
+        assert_eq!(0, sum_obtainable_numbers(10000, 100))
     }
 }
