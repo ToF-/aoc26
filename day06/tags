@@ -4,10 +4,11 @@
 !_TAG_PROGRAM_NAME	Exuberant Ctags	//
 !_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
 !_TAG_PROGRAM_VERSION	5.8	//
-MAX_CONNECTIONS	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^const MAX_CONNECTIONS: usize = 3000;$/;"	c
-find_center	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^fn find_center(graph: Vec<Vec<usize>>, max_connections: usize) -> usize {$/;"	f
+Grid	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^struct Grid {$/;"	s
+Id	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^type Id = usize;$/;"	T
+find_center_id	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^fn find_center_id(graph: &Vec<Vec<Id>>, max_connections: usize) -> Id {$/;"	f
 find_center_part_1	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^    fn find_center_part_1() {$/;"	f
+from_string	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^    fn from_string(contents: &str) -> Self {$/;"	f
 main	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^fn main() {$/;"	f
 parse_line	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^fn parse_line(line: &str) -> (usize, Vec<usize>) {$/;"	f
-read_puzzle_input	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^fn read_puzzle_input(path: &str) -> Vec<(usize, Vec<usize>)> {$/;"	f
-undirected_graph	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^fn undirected_graph(connections: Vec<(usize, Vec<usize>)>, max_connections: usize) -> Vec<Vec<usize>> {$/;"	f
+read_puzzle_input	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^fn read_puzzle_input(path: &str) -> String {$/;"	f
