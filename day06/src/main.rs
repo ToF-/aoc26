@@ -61,17 +61,11 @@ fn find_center(graph: Vec<Vec<usize>>, max_connections: usize) -> usize {
     last
 }
 fn main() {
-    let connections = read_puzzle_input("testdata/sample.txt");
-    let graph = undirected_graph(connections, 10);
-    for (i, nodes) in graph.iter().enumerate() {
-        println!("{}:{:?}", i, nodes)
-    }
-    println!("{}", find_center(graph, 10));
     let connections = read_puzzle_input("testdata/input.txt");
     let graph = undirected_graph(connections, MAX_CONNECTIONS);
-    for (i, nodes) in graph.iter().enumerate() {
-        println!("{}:{:?}", i, nodes)
-    }
+    for (index, nodes) in graph.iter().enumerate() {
+            println!("{} {:?} {}", index, nodes, if nodes.len() == 2 { "***" } else { "" });
+    };
     println!("{}", find_center(graph, MAX_CONNECTIONS));
 }
 
