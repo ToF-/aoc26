@@ -120,6 +120,10 @@ fn find_light_ids(graph: &Vec<Vec<Id>>, center_id: Id, size: usize, max_connecti
     println!("east:{} {:?}", east, east_connections);
     println!("south:{} {:?}", south, south_connections);
     println!("west:{} {:?}", west, west_connections);
+    grid[row-1][col] = north;
+    grid[row][col+1] = east;
+    grid[row+1][col] = south;
+    grid[row][col-1] = west;
     grid.clone()
 }
 fn main() {
