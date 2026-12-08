@@ -1,3 +1,5 @@
+use std::mem;
+use std::collections::HashSet;
 use std::collections::VecDeque;
 use std::error::Error;
 use std::fs;
@@ -9,6 +11,7 @@ struct Grid {
     graph: Vec<Vec<Id>>,
     size: usize,
     lights: Vec<Vec<Id>>,
+    center_id: Id,
 }
 
 impl Grid {
@@ -35,13 +38,13 @@ impl Grid {
             }
         }
         let size: usize = count.isqrt();
-        let mut lights = vec![vec![0;size];size];
-        let center_id = find_center_id(&graph, count+1);
-        lights[size / 2][size / 2] = center_id;
+        let center_id = find_center_id(&graph, max_id+1);
+        let lights = find_light_ids(&graph, center_id, size, max_id+1);
         Self {
             graph: graph.clone(),
             size,
             lights: lights.clone(),
+            center_id,
         }
     }
 }
@@ -87,6 +90,38 @@ fn find_center_id(graph: &Vec<Vec<Id>>, max_connections: usize) -> Id {
     last
 }
 
+fn connections_except(graph: &Vec<Vec<Id>>, from: Id, except: Id) -> HashSet<Id> {
+    let mut result = HashSet::from_iter(graph[from].clone());
+    result.remove(&except);
+    result
+}
+fn find_light_ids(graph: &Vec<Vec<Id>>, center_id: Id, size: usize, max_connections: usize) -> Vec<Vec<Id>> {
+    let mut grid = vec![vec![0;size];size];
+    let row = size / 2;
+    let col = size / 2;
+    grid[row][col] = center_id;
+    let mut north = graph[center_id][0];
+    let mut north_connections = connections_except(graph, north, center_id);
+    let mut east = graph[center_id][1];
+    let mut east_connections = connections_except(graph, east, center_id);
+    let mut south = graph[center_id][2];
+    let mut south_connections = connections_except(graph, south, center_id);
+    let mut west = graph[center_id][3];
+    let mut west_connections = connections_except(graph, west, center_id);
+    println!("north:{} {:?}", north, north_connections);
+    println!("east:{} {:?}", east, east_connections);
+    println!("south:{} {:?}", south, south_connections);
+    println!("west:{} {:?}", west, west_connections);
+    if !north_connections.is_disjoint(&south_connections) {
+        mem::swap(&mut east_connections, &mut south_connections);
+        mem::swap(&mut east, &mut south);
+    }
+    println!("north:{} {:?}", north, north_connections);
+    println!("east:{} {:?}", east, east_connections);
+    println!("south:{} {:?}", south, south_connections);
+    println!("west:{} {:?}", west, west_connections);
+    grid.clone()
+}
 fn main() {
     let grid = Grid::from_string(&read_puzzle_input("testdata/sample.txt"));
     println!("{:?}", &grid);
@@ -98,8 +133,8 @@ mod tests {
 
     #[test]
     fn find_center_part_1() {
-        let connections = read_puzzle_input("testdata/input.txt");
-        let graph = undirected_graph(connections, MAX_CONNECTIONS);
-        assert_eq!(1631, find_center(graph, MAX_CONNECTIONS));
+        let grid = Grid::from_string(&read_puzzle_input("testdata/input.txt"));
+        assert_eq!(41, grid.size);
+        assert_eq!(1631, grid.center_id);
     }
 }
