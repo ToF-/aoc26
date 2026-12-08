@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::mem;
 use std::collections::HashSet;
 use std::collections::VecDeque;
@@ -5,13 +6,13 @@ use std::error::Error;
 use std::fs;
 
 type Id = usize;
+type Graph = HashMap<Id,HashSet<Id>>;
+type Board = Vec<Vec<Id>>;
 
 #[derive(Debug)]
 struct Grid {
-    graph: Vec<Vec<Id>>,
-    size: usize,
-    lights: Vec<Vec<Id>>,
-    center_id: Id,
+    graph: Graph,
+    lights: Board,
 }
 
 impl Grid {
@@ -24,27 +25,36 @@ impl Grid {
                 max_id = *node
             }
         }
-        let mut graph: Vec<Vec<usize>> = vec![vec![]; max_id + 1];
-        for (node, nodes) in connections.iter() {
-            for dest in nodes {
-                graph[*node as usize].push(*dest);
-                graph[*dest as usize].push(*node);
+        let mut graph: Graph = HashMap::new();
+        for (node, edges) in connections.iter() {
+            for dest in edges {
+                graph.entry(*node)
+                    .and_modify(|set| {
+                        set.insert(*dest);
+                    })
+                    .or_insert({
+                        HashSet::from([*dest])
+                    });
+                graph.entry(*dest)
+                    .and_modify(|set| {
+                        set.insert(*node);
+                    })
+                    .or_insert({
+                        HashSet::from([*node])
+                    });
             }
         }
         let mut count: usize = 0;
-        for nodes in graph.iter() {
-            if ! nodes.is_empty() {
+        for (node,edges) in graph.iter() {
+            if ! edges.is_empty() {
                 count += 1;
             }
         }
         let size: usize = count.isqrt();
-        let center_id = find_center_id(&graph, max_id+1);
-        let lights = find_light_ids(&graph, center_id, size, max_id+1);
+        let lights: Vec<Vec<Id>> = vec![vec![0; size];size];
         Self {
             graph: graph.clone(),
-            size,
             lights: lights.clone(),
-            center_id,
         }
     }
 }
@@ -67,6 +77,7 @@ fn parse_line(line: &str) -> (usize, Vec<usize>) {
 fn read_puzzle_input(path: &str) -> String {
     fs::read_to_string(path).expect(&format!("can't read file {}", path))
 }
+
 
 fn find_center_id(graph: &Vec<Vec<Id>>, max_connections: usize) -> Id {
     let mut set: Vec<bool> = vec![false; max_connections];
