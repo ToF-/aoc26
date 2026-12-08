@@ -156,7 +156,7 @@ fn read_puzzle_input(path: &str) -> String {
 }
 
 fn main() {
-    let mut grid = Grid::from_string(&read_puzzle_input("testdata/sample.txt"));
+    let mut grid = Grid::from_string(&read_puzzle_input("testdata/input.txt"));
     grid.fill_board();
     println!("{:?}", &grid);
 }
