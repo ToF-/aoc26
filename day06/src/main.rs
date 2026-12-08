@@ -1,12 +1,13 @@
 use std::collections::HashMap;
-use std::mem;
 use std::collections::HashSet;
 use std::collections::VecDeque;
 use std::error::Error;
 use std::fs;
+use std::mem;
 
 type Id = usize;
-type Graph = HashMap<Id,HashSet<Id>>;
+type Edges = HashSet<Id>;
+type Graph = HashMap<Id, Edges>;
 type Board = Vec<Vec<Id>>;
 
 #[derive(Debug)]
@@ -20,7 +21,7 @@ impl Grid {
         let connections: Vec<(Id, Vec<Id>)> =
             contents.lines().map(|line| parse_line(&line)).collect();
         let mut max_id: Id = 0;
-        for (node,nodes) in connections.iter() {
+        for (node, nodes) in connections.iter() {
             if *node > max_id {
                 max_id = *node
             }
@@ -28,34 +29,110 @@ impl Grid {
         let mut graph: Graph = HashMap::new();
         for (node, edges) in connections.iter() {
             for dest in edges {
-                graph.entry(*node)
+                graph
+                    .entry(*node)
                     .and_modify(|set| {
                         set.insert(*dest);
                     })
-                    .or_insert({
-                        HashSet::from([*dest])
-                    });
-                graph.entry(*dest)
+                    .or_insert({ HashSet::from([*dest]) });
+                graph
+                    .entry(*dest)
                     .and_modify(|set| {
                         set.insert(*node);
                     })
-                    .or_insert({
-                        HashSet::from([*node])
-                    });
+                    .or_insert({ HashSet::from([*node]) });
             }
         }
         let mut count: usize = 0;
-        for (node,edges) in graph.iter() {
-            if ! edges.is_empty() {
+        for (node, edges) in graph.iter() {
+            if !edges.is_empty() {
                 count += 1;
             }
         }
         let size: usize = count.isqrt();
-        let lights: Vec<Vec<Id>> = vec![vec![0; size];size];
+        let lights: Vec<Vec<Id>> = vec![vec![0; size]; size];
         Self {
             graph: graph.clone(),
             lights: lights.clone(),
         }
+    }
+
+    fn place(&mut self, node: Id, row: usize, col: usize, placed: &mut HashSet<Id>) {
+        self.lights[row][col] = node;
+        placed.insert(node);
+        println!("placing node {} at ({},{})", node, row, col);
+    }
+
+    fn fill_board(&mut self) {
+        let mut placed: HashSet<Id> = HashSet::new();
+        let (corner, right_neighbor, down_neighbor) = {
+            let (node, edges) = self
+                .graph
+                .iter()
+                .find(|(node, edges)| edges.len() == 2)
+                .expect("no corner found in graph");
+            let mut iter = edges.iter().copied();
+            (*node, iter.next().unwrap(), iter.next().unwrap())
+        };
+        self.place(corner, 0, 0, &mut placed);
+        self.place(right_neighbor, 0, 1, &mut placed);
+        self.place(down_neighbor, 1, 0, &mut placed);
+        println!("-------");
+        let size = self.lights.len();
+        for row in (0..size - 1) {
+            for col in (0..size - 1) {
+                println!("row {}, col {}", row, col);
+                let right = self.lights[row][col + 1];
+                let down = self.lights[row + 1][col];
+                let (diag_node, next_on_row) = {
+                    let edges_right = self.graph.get(&right).expect(&format!(
+                        "can't find placed node at ({},{})",
+                        row,
+                        col + 1
+                    ));
+                    let edges_down = self.graph.get(&down).expect(&format!(
+                        "can't find placed node at ({},{})",
+                        row + 1,
+                        col
+                    ));
+                    let diag = *edges_right
+                        .intersection(edges_down)
+                        .find(|node| !placed.contains(node))
+                        .expect("no common unplaced node found");
+                    let next_col: Option<usize> = if col < size - 2 {
+                        edges_right
+                            .iter()
+                            .find(|node| !placed.contains(node) && **node != diag)
+                            .copied()
+                    } else {
+                        None
+                    };
+                    (diag, next_col)
+                };
+                self.place(diag_node, row + 1, col + 1, &mut placed);
+                if let Some(next_node) = next_on_row {
+                    self.place(next_node, row, col + 2, &mut placed);
+                    println!("------->|");
+                }
+            }
+            if row < size - 2 {
+                let down = self.lights[row + 1][0];
+                let next_on_col_0 = *self.graph[&down]
+                    .iter()
+                    .find(|node| !placed.contains(node))
+                    .unwrap_or_else(|| panic!("can't find next on col 0 in ({},{})", row + 2, 0));
+                self.place(next_on_col_0, row + 2, 0, &mut placed);
+                println!("|<-------");
+            }
+        }
+    }
+
+    fn size(&self) -> usize {
+        self.lights.len()
+    }
+
+    fn center_id(&self) -> Id {
+        self.lights[self.size() / 2][self.size() / 2]
     }
 }
 fn parse_line(line: &str) -> (usize, Vec<usize>) {
@@ -78,67 +155,9 @@ fn read_puzzle_input(path: &str) -> String {
     fs::read_to_string(path).expect(&format!("can't read file {}", path))
 }
 
-
-fn find_center_id(graph: &Vec<Vec<Id>>, max_connections: usize) -> Id {
-    let mut set: Vec<bool> = vec![false; max_connections];
-    let mut queue: VecDeque<usize> = VecDeque::new();
-    let mut last: Id = 0;
-    for (index, nodes) in graph.iter().enumerate() {
-        if nodes.len() == 2 {
-            queue.push_back(index);
-        }
-    }
-    while let Some(node) = queue.pop_front() {
-        set[node] = true;
-        last = node;
-        for dest in graph[node].iter() {
-            if !set[*dest] {
-                queue.push_back(*dest);
-                set[*dest] = true;
-            }
-        }
-    }
-    last
-}
-
-fn connections_except(graph: &Vec<Vec<Id>>, from: Id, except: Id) -> HashSet<Id> {
-    let mut result = HashSet::from_iter(graph[from].clone());
-    result.remove(&except);
-    result
-}
-fn find_light_ids(graph: &Vec<Vec<Id>>, center_id: Id, size: usize, max_connections: usize) -> Vec<Vec<Id>> {
-    let mut grid = vec![vec![0;size];size];
-    let row = size / 2;
-    let col = size / 2;
-    grid[row][col] = center_id;
-    let mut north = graph[center_id][0];
-    let mut north_connections = connections_except(graph, north, center_id);
-    let mut east = graph[center_id][1];
-    let mut east_connections = connections_except(graph, east, center_id);
-    let mut south = graph[center_id][2];
-    let mut south_connections = connections_except(graph, south, center_id);
-    let mut west = graph[center_id][3];
-    let mut west_connections = connections_except(graph, west, center_id);
-    println!("north:{} {:?}", north, north_connections);
-    println!("east:{} {:?}", east, east_connections);
-    println!("south:{} {:?}", south, south_connections);
-    println!("west:{} {:?}", west, west_connections);
-    if !north_connections.is_disjoint(&south_connections) {
-        mem::swap(&mut east_connections, &mut south_connections);
-        mem::swap(&mut east, &mut south);
-    }
-    println!("north:{} {:?}", north, north_connections);
-    println!("east:{} {:?}", east, east_connections);
-    println!("south:{} {:?}", south, south_connections);
-    println!("west:{} {:?}", west, west_connections);
-    grid[row-1][col] = north;
-    grid[row][col+1] = east;
-    grid[row+1][col] = south;
-    grid[row][col-1] = west;
-    grid.clone()
-}
 fn main() {
-    let grid = Grid::from_string(&read_puzzle_input("testdata/sample.txt"));
+    let mut grid = Grid::from_string(&read_puzzle_input("testdata/sample.txt"));
+    grid.fill_board();
     println!("{:?}", &grid);
 }
 
@@ -147,9 +166,17 @@ mod tests {
     use super::*;
 
     #[test]
-    fn find_center_part_1() {
-        let grid = Grid::from_string(&read_puzzle_input("testdata/input.txt"));
-        assert_eq!(41, grid.size);
-        assert_eq!(1631, grid.center_id);
+    fn find_center_part_1_sample() {
+        let mut grid = Grid::from_string(&read_puzzle_input("testdata/sample.txt"));
+        grid.fill_board();
+        assert_eq!(3, grid.size());
+        assert_eq!(6, grid.center_id());
+    }
+    #[test]
+    fn find_center_part_1_input() {
+        let mut grid = Grid::from_string(&read_puzzle_input("testdata/input.txt"));
+        grid.fill_board();
+        assert_eq!(41, grid.size());
+        assert_eq!(1631, grid.center_id());
     }
 }
