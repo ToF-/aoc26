@@ -4,18 +4,31 @@
 !_TAG_PROGRAM_NAME	Exuberant Ctags	//
 !_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
 !_TAG_PROGRAM_VERSION	5.8	//
-Board	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^type Board = Vec<Vec<Id>>;$/;"	T
-Edges	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^type Edges = HashSet<Id>;$/;"	T
-Graph	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^type Graph = HashMap<Id, Edges>;$/;"	T
-Grid	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^struct Grid {$/;"	s
-Id	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^type Id = usize;$/;"	T
-center_id	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^    fn center_id(&self) -> Id {$/;"	f
-fill_board	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^    fn fill_board(&mut self) {$/;"	f
-find_center_part_1_input	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^    fn find_center_part_1_input() {$/;"	f
-find_center_part_1_sample	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^    fn find_center_part_1_sample() {$/;"	f
-from_string	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^    fn from_string(contents: &str) -> Self {$/;"	f
-main	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^fn main() {$/;"	f
-parse_line	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^fn parse_line(line: &str) -> (usize, Vec<usize>) {$/;"	f
-place	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^    fn place(&mut self, node: Id, row: usize, col: usize, placed: &mut HashSet<Id>) {$/;"	f
-read_puzzle_input	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^fn read_puzzle_input(path: &str) -> String {$/;"	f
-size	/Users/christophethibaut/Coding/aoc26/day06/src/main.rs	/^    fn size(&self) -> usize {$/;"	f
+Board	/Users/tof/Coding/aoc26/day06/src/main.rs	/^type Board = Vec<Vec<Id>>;$/;"	T
+Coords	/Users/tof/Coding/aoc26/day06/src/main.rs	/^type Coords = (i32, i32);$/;"	T
+Edges	/Users/tof/Coding/aoc26/day06/src/main.rs	/^type Edges = HashSet<Id>;$/;"	T
+Graph	/Users/tof/Coding/aoc26/day06/src/main.rs	/^type Graph = HashMap<Id, Edges>;$/;"	T
+Grid	/Users/tof/Coding/aoc26/day06/src/main.rs	/^struct Grid {$/;"	s
+Id	/Users/tof/Coding/aoc26/day06/src/main.rs	/^type Id = usize;$/;"	T
+anchor	/Users/tof/Coding/aoc26/day06/src/main.rs	/^    fn anchor(&self) -> (Coords, Coords, Coords) {$/;"	f
+anchor	/Users/tof/Coding/aoc26/day06/src/main.rs	/^fn anchor(coords_1: Coords, coords_2: Coords, coords_3: Coords) -> (Coords, Coords, Coords) {$/;"	f
+calibrate	/Users/tof/Coding/aoc26/day06/src/main.rs	/^    fn calibrate(&mut self, anchor: (Coords, Coords, Coords)) {$/;"	f
+center_id	/Users/tof/Coding/aoc26/day06/src/main.rs	/^    fn center_id(&self) -> Id {$/;"	f
+fill_board	/Users/tof/Coding/aoc26/day06/src/main.rs	/^    fn fill_board(&mut self) {$/;"	f
+find_center_part_1_input	/Users/tof/Coding/aoc26/day06/src/main.rs	/^    fn find_center_part_1_input() {$/;"	f
+find_center_part_1_sample	/Users/tof/Coding/aoc26/day06/src/main.rs	/^    fn find_center_part_1_sample() {$/;"	f
+find_center_part_2_input	/Users/tof/Coding/aoc26/day06/src/main.rs	/^    fn find_center_part_2_input() {$/;"	f
+find_position	/Users/tof/Coding/aoc26/day06/src/main.rs	/^    fn find_position(&self, target: Id) -> Option<Coords> {$/;"	f
+flip	/Users/tof/Coding/aoc26/day06/src/main.rs	/^    fn flip(&mut self) {$/;"	f
+from_string	/Users/tof/Coding/aoc26/day06/src/main.rs	/^    fn from_string(contents: &str) -> Self {$/;"	f
+main	/Users/tof/Coding/aoc26/day06/src/main.rs	/^fn main() {$/;"	f
+parse_line	/Users/tof/Coding/aoc26/day06/src/main.rs	/^fn parse_line(line: &str) -> (usize, Vec<usize>) {$/;"	f
+place	/Users/tof/Coding/aoc26/day06/src/main.rs	/^    fn place(&mut self, node: Id, row: usize, col: usize, placed: &mut HashSet<Id>) {$/;"	f
+pretty_print	/Users/tof/Coding/aoc26/day06/src/main.rs	/^    fn pretty_print(&self) {$/;"	f
+puzzle_anchor	/Users/tof/Coding/aoc26/day06/src/main.rs	/^fn puzzle_anchor() -> (Coords, Coords, Coords) {$/;"	f
+puzzle_offset	/Users/tof/Coding/aoc26/day06/src/main.rs	/^fn puzzle_offset(puzzle_coords: Coords, grid_coords: Coords) -> Coords {$/;"	f
+read_puzzle_input	/Users/tof/Coding/aoc26/day06/src/main.rs	/^fn read_puzzle_input(path: &str) -> String {$/;"	f
+rotate	/Users/tof/Coding/aoc26/day06/src/main.rs	/^    fn rotate(&mut self) {$/;"	f
+sample_anchor	/Users/tof/Coding/aoc26/day06/src/main.rs	/^fn sample_anchor() -> (Coords, Coords, Coords) {$/;"	f
+size	/Users/tof/Coding/aoc26/day06/src/main.rs	/^    fn size(&self) -> usize {$/;"	f
+translate	/Users/tof/Coding/aoc26/day06/src/main.rs	/^fn translate(coords: Coords, delta: Coords) -> Coords {$/;"	f

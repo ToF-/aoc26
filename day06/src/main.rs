@@ -1,3 +1,4 @@
+use std::cmp::min;
 use std::collections::HashMap;
 use std::collections::HashSet;
 use std::collections::VecDeque;
@@ -60,7 +61,6 @@ impl Grid {
     fn place(&mut self, node: Id, row: usize, col: usize, placed: &mut HashSet<Id>) {
         self.lights[row][col] = node;
         placed.insert(node);
-        println!("placing node {} at ({},{})", node, row, col);
     }
 
     fn fill_board(&mut self) {
@@ -77,11 +77,9 @@ impl Grid {
         self.place(corner, 0, 0, &mut placed);
         self.place(right_neighbor, 0, 1, &mut placed);
         self.place(down_neighbor, 1, 0, &mut placed);
-        println!("-------");
         let size = self.lights.len();
         for row in (0..size - 1) {
             for col in (0..size - 1) {
-                println!("row {}, col {}", row, col);
                 let right = self.lights[row][col + 1];
                 let down = self.lights[row + 1][col];
                 let (diag_node, next_on_row) = {
@@ -112,7 +110,6 @@ impl Grid {
                 self.place(diag_node, row + 1, col + 1, &mut placed);
                 if let Some(next_node) = next_on_row {
                     self.place(next_node, row, col + 2, &mut placed);
-                    println!("------->|");
                 }
             }
             if row < size - 2 {
@@ -122,7 +119,6 @@ impl Grid {
                     .find(|node| !placed.contains(node))
                     .unwrap_or_else(|| panic!("can't find next on col 0 in ({},{})", row + 2, 0));
                 self.place(next_on_col_0, row + 2, 0, &mut placed);
-                println!("|<-------");
             }
         }
     }
@@ -133,6 +129,83 @@ impl Grid {
 
     fn center_id(&self) -> Id {
         self.lights[self.size() / 2][self.size() / 2]
+    }
+
+    fn find_position(&self, target: Id) -> Option<Coords> {
+        let mut result = None;
+        for row in 0..self.size() {
+            for col in 0..self.size() {
+                if self.lights[row][col] == target {
+                    result = Some((row as i32, col as i32))
+                }
+            }
+        }
+        result
+    }
+
+    fn anchor(&self) -> (Coords, Coords, Coords) {
+        let (x0, y0) = self.find_position(1).expect("can't find position 1");
+        let (x1, y1) = self.find_position(2).expect("can't find position 2");
+        let (x2, y2) = self.find_position(3).expect("can't find position 3");
+        let min_x = min(min(min(10000, x0), x1), x2);
+        let min_y = min(min(min(10000, y0), y1), y2);
+        (
+            (x0 - min_x, y0 - min_y),
+            (x1 - min_x, y1 - min_y),
+            (x2 - min_x, y2 - min_y),
+        )
+    }
+
+    fn rotate(&mut self) {
+        let rotated = (0..self.size())
+            .map(|c| {
+                (0..self.size())
+                    .rev()
+                    .map(|r| self.lights[r][c].clone())
+                    .collect()
+            })
+            .collect();
+        self.lights = rotated
+    }
+
+    fn flip(&mut self) {
+        for row in 0..self.size() {
+            self.lights[row].reverse()
+        }
+    }
+
+    fn pretty_print(&self) {
+        println!("");
+        for row in 0..self.size() {
+            for col in 0..self.size() {
+                print!(
+                    "{:4}{}",
+                    self.lights[row][col],
+                    match self.lights[row][col] {
+                        1 => 'A',
+                        2 => 'B',
+                        3 => 'C',
+                        _ => ' ',
+                    }
+                );
+            }
+            println!("");
+        }
+    }
+
+    fn calibrate(&mut self, anchor: (Coords, Coords, Coords)) {
+        println!("puzzle: {:?}", anchor);
+        for _ in 0..4 {
+            self.rotate();
+            for _ in 0..2 {
+                self.flip();
+                println!("grid:   {:?}", self.anchor());
+                if self.anchor() == anchor {
+                    return;
+                }
+            }
+        }
+        panic!("can't calibrate grid to puzzle anchor");
     }
 }
 fn parse_line(line: &str) -> (usize, Vec<usize>) {
@@ -151,14 +224,48 @@ fn parse_line(line: &str) -> (usize, Vec<usize>) {
 
     (node, nodes)
 }
+
 fn read_puzzle_input(path: &str) -> String {
     fs::read_to_string(path).expect(&format!("can't read file {}", path))
 }
 
+// 1 : 47,30  -> 13,1
+// 2 : 29,59  -> 31,2
+// 3 : 56,35  ->  4,3
+
+type Coords = (i32, i32);
+
+fn anchor(coords_1: Coords, coords_2: Coords, coords_3: Coords) -> (Coords, Coords, Coords) {
+        let (x0, y0) = coords_1;
+        let (x1, y1) = coords_2;
+        let (x2, y2) = coords_3;
+        let min_x = min(min(min(10000, x0), x1), x2);
+        let min_y = min(min(min(10000, y0), y1), y2);
+        (
+            (x0 - min_x, y0 - min_y),
+            (x1 - min_x, y1 - min_y),
+            (x2 - min_x, y2 - min_y),
+        )
+}
+fn puzzle_anchor() -> (Coords, Coords, Coords) {
+    anchor((47,30), (29,59), (56,35))
+}
+
+fn puzzle_offset(puzzle_coords: Coords, grid_coords: Coords) -> Coords {
+    (puzzle_coords.0 - grid_coords.0, puzzle_coords.1 - grid_coords.1)
+}
+
+fn translate(coords: Coords, delta: Coords) -> Coords {
+    (coords.0 + delta.0, coords.1 + delta.1)
+}
+fn sample_anchor() -> (Coords, Coords, Coords) {
+    anchor((0,1),(2,0),(0,2))
+}
 fn main() {
     let mut grid = Grid::from_string(&read_puzzle_input("testdata/input.txt"));
     grid.fill_board();
-    println!("{:?}", &grid);
+    grid.calibrate(puzzle_anchor());
+    println!("position of ID 2026: {:?}", translate(grid.find_position(2026).unwrap(), puzzle_offset((47,30), grid.find_position(1).unwrap())));
 }
 
 #[cfg(test)]
@@ -179,4 +286,16 @@ mod tests {
         assert_eq!(41, grid.size());
         assert_eq!(1631, grid.center_id());
     }
+    #[test]
+    fn find_center_part_2_input() {
+    let mut grid = Grid::from_string(&read_puzzle_input("testdata/input.txt"));
+    grid.fill_board();
+    grid.calibrate(puzzle_anchor());
+    let position_2026 = grid.find_position(2026).unwrap();
+    let position_1 = grid.find_position(1).unwrap();
+    let offset = puzzle_offset((47, 30), position_1);
+    let solution =translate(position_2026, offset);
+    assert_eq!((33,50), solution);
+}
+
 }
