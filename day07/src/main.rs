@@ -1,5 +1,5 @@
-use std::collections::HashSet;
 use std::collections::HashMap;
+use std::collections::HashSet;
 use std::fs;
 type Coords = (i32, i32);
 type Thing = String;
@@ -16,7 +16,15 @@ impl Location {
     fn is_between(&self) -> bool {
         match self {
             Location::Between(_) => true,
-            _ => false
+            _ => false,
+        }
+    }
+    fn pretty_print(&self) -> String {
+        match self {
+            Location::Absolute((x0, y0)) => format!(" is at ({},{})", x0, y0),
+            Location::Relative(((dx, dy), other)) => format!(" is ({},{}) from {}", dx, dy, other),
+            Location::Between((start, end)) => format!(" is between {} and {}", start, end),
+            Location::Extends((mid, end)) => format!(" extends {} and {}", mid, end),
         }
     }
 }
@@ -30,17 +38,22 @@ fn read_puzzle_input(path: &str) -> HashMap<String, Location> {
         .map(|line| parse_location(line))
         .collect();
     map = pairs.clone().into_iter().collect();
-    let betweens = pairs.iter().filter(|(thing,location)| {
-        location.is_between()
-    });
+    let betweens = pairs
+        .iter()
+        .filter(|(thing, location)| location.is_between());
     for (thing, location) in betweens {
-        let Location::Between((start, end)) = location else { panic!() };
+        let Location::Between((start, end)) = location else {
+            panic!()
+        };
         let mut key = start.to_string();
         key.push('?');
         map.insert(key, Location::Extends((thing.to_string(), end.to_string())));
         let mut key = end.to_string();
         key.push('?');
-        map.insert(key, Location::Extends((thing.to_string(), start.to_string())));
+        map.insert(
+            key,
+            Location::Extends((thing.to_string(), start.to_string())),
+        );
     }
     map.clone()
 }
@@ -76,33 +89,46 @@ fn parse_location(line: &str) -> (Thing, Location) {
     }
 }
 
-fn look_for_thing(thing: &str, map: &HashMap<Thing, Location>, memo: &mut HashSet<Thing>) -> Location {
+fn look_for_thing(
+    thing: &str,
+    map: &HashMap<Thing, Location>,
+    memo: &mut HashSet<Thing>,
+) -> Location {
     if memo.contains(thing) {
         panic!("cycle with {}", thing);
     };
     if let Some(location) = map.get(thing) {
         memo.insert(thing.to_string());
+        println!("lookup {} : {}", &thing, &location.pretty_print());
         match location {
             Location::Absolute(coords) => location.clone(),
             Location::Relative((ditance, other_thing)) => {
-                let Location::Absolute(coords) = look_for_thing(other_thing, map, memo) else { panic!() };
+                let Location::Absolute(coords) = look_for_thing(other_thing, map, memo) else {
+                    panic!()
+                };
                 Location::Absolute((coords.0 + ditance.0, coords.1 + ditance.1))
             }
             Location::Between((first, second)) => {
-                let Location::Absolute((x0, y0)) = look_for_thing(first, map, memo) else { panic!() };
-                let Location::Absolute((x1, y1)) = look_for_thing(second, map, memo) else { panic!() };
+                let Location::Absolute((x0, y0)) = look_for_thing(first, map, memo) else {
+                    panic!()
+                };
+                let Location::Absolute((x1, y1)) = look_for_thing(second, map, memo) else {
+                    panic!()
+                };
                 let coords = ((x0 + x1) / 2, (y0 + y1) / 2);
                 Location::Absolute(coords)
-            },
+            }
             Location::Extends((middle, end)) => {
                 panic!("don't know how to find: {}", thing)
             }
         }
     } else {
-        let mut extended_key: String  = thing.to_string();
+        let mut extended_key: String = thing.to_string();
         extended_key.push('?');
         if let Some(location) = map.get(&extended_key) {
-            let Location::Extends((mid, end)) = location else { panic!() };
+            let Location::Extends((mid, end)) = location else {
+                panic!()
+            };
             let loc_mid = look_for_thing(&mid, map, memo);
             let loc_end = look_for_thing(&end, map, memo);
             println!("to solve: {},{}", mid, end);
@@ -114,27 +140,15 @@ fn look_for_thing(thing: &str, map: &HashMap<Thing, Location>, memo: &mut HashSe
 }
 
 fn pretty_print(map: &HashMap<Thing, Location>) {
-
     for (key, location) in map.iter() {
-        let line = match location {
-            Location::Absolute((x0,y0)) => format!("{} is at ({},{})", key, x0, y0),
-            Location::Relative(((dx,dy),other)) => format!("{} is ({},{}) from {}", key, dx, dy, other),
-            Location::Between((start, end)) => format!("{} is between {} and {}", key, start, end),
-            Location::Extends((mid, end)) => {
-                let mut chars = key.chars();
-                chars.next_back();
-                let real_key = chars.as_str();
-                format!("{} extends {} and {}", real_key, mid, end)
-            },
-        };
-        println!("{}", line);
-    };
+        let line = location.pretty_print();
+        println!("{} {}", key, line);
+    }
 }
 
 fn main() {
     // let locations = read_puzzle_input("testdata/sample.txt");
     let locations = read_puzzle_input("testdata/input.txt");
-    pretty_print(&locations);
     let mut memo = HashSet::new();
     println!("X is at {:?}", look_for_thing("X", &locations, &mut memo));
 }
@@ -173,11 +187,17 @@ mod tests {
     #[test]
     fn findind_location_of_SHOVEL_for_sample() {
         let locations = read_puzzle_input("testdata/sample.txt");
-        assert_eq!(Location::Absolute((10185, 13797)), look_for_thing("SHOVEL", &locations));
+        assert_eq!(
+            Location::Absolute((10185, 13797)),
+            look_for_thing("SHOVEL", &locations)
+        );
     }
     #[test]
     fn findind_location_of_SHOVEL_for_input() {
         let locations = read_puzzle_input("testdata/input.txt");
-        assert_eq!(Location::Absolute((16372, 16681)), look_for_thing("SHOVEL", &locations));
+        assert_eq!(
+            Location::Absolute((16372, 16681)),
+            look_for_thing("SHOVEL", &locations)
+        );
     }
 }

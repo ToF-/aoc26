@@ -4,17 +4,18 @@
 !_TAG_PROGRAM_NAME	Exuberant Ctags	//
 !_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
 !_TAG_PROGRAM_VERSION	5.8	//
-Coords	/Users/tof/Coding/aoc26/day07/src/main.rs	/^type Coords = (i32, i32);$/;"	T
-Location	/Users/tof/Coding/aoc26/day07/src/main.rs	/^enum Location {$/;"	g
-Thing	/Users/tof/Coding/aoc26/day07/src/main.rs	/^type Thing = String;$/;"	T
-findind_location_of_SHOVEL_for_input	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn findind_location_of_SHOVEL_for_input() {$/;"	f
-findind_location_of_SHOVEL_for_sample	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn findind_location_of_SHOVEL_for_sample() {$/;"	f
-is_between	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn is_between(&self) -> bool {$/;"	f
-look_for_thing	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn look_for_thing(thing: &str, map: &HashMap<Thing, Location>, memo: &mut HashSet<Thing>) -> Location {$/;"	f
-main	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn main() {$/;"	f
-parse_location	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn parse_location(line: &str) -> (Thing, Location) {$/;"	f
-parsing_a_location_between_two_things	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn parsing_a_location_between_two_things() {$/;"	f
-parsing_a_relative_location_for_a_thing	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn parsing_a_relative_location_for_a_thing() {$/;"	f
-parsing_an_absolute_location_for_a_thing	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn parsing_an_absolute_location_for_a_thing() {$/;"	f
-pretty_print	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn pretty_print(map: &HashMap<Thing, Location>) {$/;"	f
-read_puzzle_input	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn read_puzzle_input(path: &str) -> HashMap<String, Location> {$/;"	f
+Coords	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^type Coords = (i32, i32);$/;"	T
+Location	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^enum Location {$/;"	g
+Thing	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^type Thing = String;$/;"	T
+findind_location_of_SHOVEL_for_input	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn findind_location_of_SHOVEL_for_input() {$/;"	f
+findind_location_of_SHOVEL_for_sample	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn findind_location_of_SHOVEL_for_sample() {$/;"	f
+is_between	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn is_between(&self) -> bool {$/;"	f
+look_for_thing	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn look_for_thing($/;"	f
+main	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn main() {$/;"	f
+parse_location	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn parse_location(line: &str) -> (Thing, Location) {$/;"	f
+parsing_a_location_between_two_things	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn parsing_a_location_between_two_things() {$/;"	f
+parsing_a_relative_location_for_a_thing	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn parsing_a_relative_location_for_a_thing() {$/;"	f
+parsing_an_absolute_location_for_a_thing	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn parsing_an_absolute_location_for_a_thing() {$/;"	f
+pretty_print	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn pretty_print(&self) -> String {$/;"	f
+pretty_print	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn pretty_print(map: &HashMap<Thing, Location>) {$/;"	f
+read_puzzle_input	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn read_puzzle_input(path: &str) -> HashMap<String, Location> {$/;"	f
