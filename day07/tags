@@ -4,35 +4,15 @@
 !_TAG_PROGRAM_NAME	Exuberant Ctags	//
 !_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
 !_TAG_PROGRAM_VERSION	5.8	//
-Coords	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^type Coords = (f64, f64);$/;"	T
-EPSILON	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^const EPSILON: f64 = 0.0000001;$/;"	c
-Equation	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^struct Equation {$/;"	s
-System	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^struct System {$/;"	s
-Term	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^struct Term {$/;"	s
-Thing	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^type Thing = String;$/;"	T
-add_coords	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn add_coords(coords: Coords, other: Coords) -> Coords {$/;"	f
-divide_coords	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn divide_coords(coords: Coords, coeff: f64) -> Coords {$/;"	f
-from	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn from(s: &str) -> Self {$/;"	f
-is_solved	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn is_solved(&self) -> bool {$/;"	f
-main	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn main() {$/;"	f
-new	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn new(s: &str, coeff: f64) -> Self {$/;"	f
-parse_coords	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn parse_coords(s: &str) -> Coords {$/;"	f
-parsing_a_location_between_two_things	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn parsing_a_location_between_two_things() {$/;"	f
-parsing_a_relative_location_for_a_thing	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn parsing_a_relative_location_for_a_thing() {$/;"	f
-parsing_an_absolute_location_for_a_thing	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn parsing_an_absolute_location_for_a_thing() {$/;"	f
-partially_solving_a_between_term_with_end_missing	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn partially_solving_a_between_term_with_end_missing() {$/;"	f
-partially_solving_a_between_term_with_start_missing	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn partially_solving_a_between_term_with_start_missing() {$/;"	f
-pretty_print	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn pretty_print(&self) -> String {$/;"	f
-pretty_print	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn pretty_print(&self) {$/;"	f
-print_solution_for	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn print_solution_for(target: &str, path: &str) {$/;"	f
-read_puzzle_input	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn read_puzzle_input(path: &str) -> System {$/;"	f
-resolve	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn resolve(&mut self, values: &HashMap<String, Coords>) {$/;"	f
-solve	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn solve(&mut self, target: &str) -> Option<Coords> {$/;"	f
-solving_a_between_term	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn solving_a_between_term() {$/;"	f
-solving_a_relative_term	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn solving_a_relative_term() {$/;"	f
-solving_a_single_term_with_coeff_greater_than_1	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn solving_a_single_term_with_coeff_greater_than_1() {$/;"	f
-transpose	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn transpose(&self, number: usize) -> Option<Equation> {$/;"	f
-transposing_a_location_between_two_things	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn transposing_a_location_between_two_things() {$/;"	f
-value	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn value(&self) -> Coords {$/;"	f
-value	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn value(&self, coords: Coords) -> Coords {$/;"	f
-values	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn values(&self) -> HashMap<String, Coords> {$/;"	f
+Coeff	/Users/tof/Coding/aoc26/day07/src/main.rs	/^type Coeff = f64;$/;"	T
+Coords	/Users/tof/Coding/aoc26/day07/src/main.rs	/^type Coords = (f64, f64);$/;"	T
+Equation	/Users/tof/Coding/aoc26/day07/src/main.rs	/^struct Equation<'a> {$/;"	s
+Instruction	/Users/tof/Coding/aoc26/day07/src/main.rs	/^enum Instruction<'a> {$/;"	g
+Puzzle	/Users/tof/Coding/aoc26/day07/src/main.rs	/^type Puzzle<'a> = HashMap<&'a str, HashSet<Instruction<'a>>>;$/;"	T
+System	/Users/tof/Coding/aoc26/day07/src/main.rs	/^struct System<'a> {$/;"	s
+equation_from_instruction	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn equation_from_instruction() {$/;"	f
+from	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn from(instruction: Instruction<'a>) -> Self {$/;"	f
+from_str	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn from_str(s: &'a str) -> Self {$/;"	f
+main	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn main() {$/;"	f
+parse_coords	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn parse_coords(s: &str) -> Coords {$/;"	f
+parsing_an_instruction	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn parsing_an_instruction() {$/;"	f
