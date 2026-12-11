@@ -4,13 +4,17 @@
 !_TAG_PROGRAM_NAME	Exuberant Ctags	//
 !_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
 !_TAG_PROGRAM_VERSION	5.8	//
-Coords	/Users/tof/Coding/aoc26/day07/src/main.rs	/^type Coords = (f64, f64);$/;"	T
-Equation	/Users/tof/Coding/aoc26/day07/src/main.rs	/^struct Equation {$/;"	s
-Thing	/Users/tof/Coding/aoc26/day07/src/main.rs	/^type Thing = String;$/;"	T
-from	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn from(s: &str) -> Self {$/;"	f
-main	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn main() {$/;"	f
-parse_coords	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn parse_coords(s: &str) -> Coords {$/;"	f
-parsing_a_location_between_two_things	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn parsing_a_location_between_two_things() {$/;"	f
-parsing_a_relative_location_for_a_thing	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn parsing_a_relative_location_for_a_thing() {$/;"	f
-parsing_an_absolute_location_for_a_thing	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn parsing_an_absolute_location_for_a_thing() {$/;"	f
-read_puzzle_input	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn read_puzzle_input(path: &str) -> Vec<Equation> {$/;"	f
+Coords	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^type Coords = (f64, f64);$/;"	T
+Equation	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^struct Equation {$/;"	s
+System	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^struct System {$/;"	s
+Term	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^struct Term {$/;"	s
+Thing	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^type Thing = String;$/;"	T
+from	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn from(s: &str) -> Self {$/;"	f
+is_solved	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn is_solved(&self) -> bool {$/;"	f
+main	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn main() {$/;"	f
+new	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn new(s: &str, coeff: f64) -> Self {$/;"	f
+parse_coords	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn parse_coords(s: &str) -> Coords {$/;"	f
+parsing_a_location_between_two_things	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn parsing_a_location_between_two_things() {$/;"	f
+parsing_a_relative_location_for_a_thing	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn parsing_a_relative_location_for_a_thing() {$/;"	f
+parsing_an_absolute_location_for_a_thing	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn parsing_an_absolute_location_for_a_thing() {$/;"	f
+read_puzzle_input	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn read_puzzle_input(path: &str) -> System {$/;"	f
