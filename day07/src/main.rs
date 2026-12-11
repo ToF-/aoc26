@@ -93,6 +93,23 @@ impl Equation {
         result
     }
 
+    fn transpose(&self, number: usize) -> Option<Equation> {
+        let mut new_equation = self.clone();
+        if self.terms.len() < 3 {
+            return None
+        }; 
+        if number == 1 {
+            let temp: &Term = &self.terms[0];
+            new_equation.terms[0] = self.terms[1].clone();
+            new_equation.terms[1] = temp.clone();
+        } else if number == 2 {
+            let temp: &Term = &self.terms[0].clone();
+            new_equation.terms[0] = self.terms[2].clone();
+            new_equation.terms[2] = temp.clone();
+        }
+        Some(new_equation)
+    }
+
     fn resolve(&mut self, values: &HashMap<String, Coords>) {
         let term = self.terms[0].clone();
         match self.terms.len() {
@@ -100,7 +117,7 @@ impl Equation {
                 if term.coeff > 1.0 {
                     self.right_hand_side = divide_coords(self.right_hand_side, term.coeff);
                     self.terms = vec![Term::new(&term.name, 1.0)];
-                    println!("{}", self.pretty_print());
+                    assert!(self.is_solved());
                 }
             }
             2 => {
@@ -151,11 +168,23 @@ struct System {
 
 impl System {
     fn from(s: &str) -> Self {
-        let equations: Vec<Equation> = s
+        let mut equations: Vec<Equation> = s
             .lines()
             .map(|line| line.trim())
             .map(|line| Equation::from(&line))
             .collect();
+        let mut transpositions = Vec::new();
+        for equation in equations.iter() {
+            if let Some(new_equation) = equation.transpose(1) {
+                transpositions.push(new_equation.clone());
+                println!("adding: {}", &new_equation.pretty_print());
+            };
+            if let Some(new_equation) = equation.transpose(2) {
+                transpositions.push(new_equation.clone());
+                println!("adding: {}", &new_equation.pretty_print());
+            };
+        };
+        equations.append(&mut transpositions);
         Self {
             equations: equations
                 .into_iter()
@@ -183,6 +212,7 @@ impl System {
             for (name, equation) in self.equations.iter() {
                 let mut new_equation = equation.clone();
                 new_equation.resolve(&values);
+                println!("{}", new_equation.pretty_print());
                 updates.push((name.to_string(), new_equation));
             }
             self.equations.extend(updates);
@@ -212,15 +242,16 @@ fn read_puzzle_input(path: &str) -> System {
 }
 
 fn print_solution_for(target: &str, path: &str) {
-    let mut equations = read_puzzle_input(path);
+    let mut system = read_puzzle_input(path);
     let mut solution_opt: Option<Coords> = None;
     while solution_opt.is_none() {
-        solution_opt = equations.solve(target);
+        solution_opt = system.solve(target);
     }
     println!("{:?}", solution_opt);
 }
 fn main() {
-    print_solution_for("X", "testdata/input.txt");
+    print_solution_for("SHOVEL", "testdata/sample.txt");
+    // print_solution_for("X", "testdata/input.txt");
 }
 
 #[cfg(test)]
@@ -232,7 +263,7 @@ mod tests {
         let line = "CSC is at 16393,16955";
         let equation = Equation::from(line);
         assert_eq!(
-            String::from("CSC:1 (16393.0, 16955.0) SOLVED"),
+            String::from("CSC:1 (16393.0, 16955.0)"),
             equation.pretty_print()
         );
     }
@@ -255,6 +286,26 @@ mod tests {
         );
     }
     #[test]
+    fn transposing_a_location_between_two_things() {
+        let line = "M is between A and B";
+        let equation = Equation::from(line);
+        assert_eq!(
+            String::from("M:2 A:-1 B:-1 (0.0, 0.0)"),
+            equation.pretty_print()
+        );
+        let new_equation = Equation::transpose(&equation, 1).expect("can't transpose equation");
+        assert_eq!(
+            String::from("A:-1 M:2 B:-1 (0.0, 0.0)"),
+            new_equation.pretty_print()
+        );
+        let new_equation = Equation::transpose(&equation, 2).expect("can't transpose equation");
+        assert_eq!(
+            String::from("B:-1 A:-1 M:2 (0.0, 0.0)"),
+            new_equation.pretty_print()
+        );
+
+    }
+    #[test]
     fn solving_a_single_term_with_coeff_greater_than_1() {
         let line = "A is at 4,8";
         let mut equation = Equation::from(line);
@@ -262,7 +313,8 @@ mod tests {
         assert_eq!(String::from("A:2 (4.0, 8.0)"), equation.pretty_print());
         let values: HashMap<String, Coords> = vec![].into_iter().collect();
         equation.resolve(&values);
-        assert_eq!(String::from("A:1 √ (2.0, 4.0)"), equation.pretty_print());
+        assert!(equation.is_solved());
+        assert_eq!(String::from("A:1 (2.0, 4.0)"), equation.pretty_print());
     }
     #[test]
     fn solving_a_relative_term() {
@@ -275,7 +327,8 @@ mod tests {
         let values: HashMap<String, Coords> =
             vec![(String::from("A"), (2.0, 4.0))].into_iter().collect();
         equation.resolve(&values);
-        assert_eq!(String::from("B:1 √ (-2.0, 6.0)"), equation.pretty_print());
+        assert!(equation.is_solved());
+        assert_eq!(String::from("B:1 (-2.0, 6.0)"), equation.pretty_print());
     }
     #[test]
     fn solving_a_between_term() {
@@ -292,7 +345,8 @@ mod tests {
         .into_iter()
         .collect();
         equation.resolve(&values);
-        assert_eq!(String::from("M:1 √ (13.0, 18.0)"), equation.pretty_print());
+        assert!(equation.is_solved());
+        assert_eq!(String::from("M:1 (13.0, 18.0)"), equation.pretty_print());
     }
     #[test]
     fn partially_solving_a_between_term_with_start_missing() {
@@ -305,6 +359,7 @@ mod tests {
         let values: HashMap<String, Coords> =
             vec![(String::from("B"), (2.0, 4.0))].into_iter().collect();
         equation.resolve(&values);
+        assert!(!equation.is_solved());
         assert_eq!(String::from("M:2 A:-1 (2.0, 4.0)"), equation.pretty_print());
     }
     #[test]

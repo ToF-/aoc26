@@ -31,6 +31,8 @@ solve	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn solve(&mu
 solving_a_between_term	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn solving_a_between_term() {$/;"	f
 solving_a_relative_term	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn solving_a_relative_term() {$/;"	f
 solving_a_single_term_with_coeff_greater_than_1	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn solving_a_single_term_with_coeff_greater_than_1() {$/;"	f
+transpose	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn transpose(&self, number: usize) -> Option<Equation> {$/;"	f
+transposing_a_location_between_two_things	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn transposing_a_location_between_two_things() {$/;"	f
 value	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn value(&self) -> Coords {$/;"	f
 value	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn value(&self, coords: Coords) -> Coords {$/;"	f
 values	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn values(&self) -> HashMap<String, Coords> {$/;"	f
