@@ -4,17 +4,29 @@
 !_TAG_PROGRAM_NAME	Exuberant Ctags	//
 !_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
 !_TAG_PROGRAM_VERSION	5.8	//
-Coords	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^type Coords = (f64, f64);$/;"	T
-Equation	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^struct Equation {$/;"	s
-System	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^struct System {$/;"	s
-Term	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^struct Term {$/;"	s
-Thing	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^type Thing = String;$/;"	T
-from	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn from(s: &str) -> Self {$/;"	f
-is_solved	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn is_solved(&self) -> bool {$/;"	f
-main	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn main() {$/;"	f
-new	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn new(s: &str, coeff: f64) -> Self {$/;"	f
-parse_coords	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn parse_coords(s: &str) -> Coords {$/;"	f
-parsing_a_location_between_two_things	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn parsing_a_location_between_two_things() {$/;"	f
-parsing_a_relative_location_for_a_thing	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn parsing_a_relative_location_for_a_thing() {$/;"	f
-parsing_an_absolute_location_for_a_thing	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn parsing_an_absolute_location_for_a_thing() {$/;"	f
-read_puzzle_input	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn read_puzzle_input(path: &str) -> System {$/;"	f
+Coords	/Users/tof/Coding/aoc26/day07/src/main.rs	/^type Coords = (f64, f64);$/;"	T
+EPSILON	/Users/tof/Coding/aoc26/day07/src/main.rs	/^const EPSILON: f64 = 0.0000001;$/;"	c
+Equation	/Users/tof/Coding/aoc26/day07/src/main.rs	/^struct Equation {$/;"	s
+System	/Users/tof/Coding/aoc26/day07/src/main.rs	/^struct System {$/;"	s
+Term	/Users/tof/Coding/aoc26/day07/src/main.rs	/^struct Term {$/;"	s
+Thing	/Users/tof/Coding/aoc26/day07/src/main.rs	/^type Thing = String;$/;"	T
+add_coords	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn add_coords(coords: Coords, other: Coords) -> Coords {$/;"	f
+divide_coords	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn divide_coords(coords: Coords, coeff: f64) -> Coords {$/;"	f
+from	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn from(s: &str) -> Self {$/;"	f
+is_solved	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn is_solved(&self) -> bool {$/;"	f
+main	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn main() {$/;"	f
+new	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn new(s: &str, coeff: f64) -> Self {$/;"	f
+parse_coords	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn parse_coords(s: &str) -> Coords {$/;"	f
+parsing_a_location_between_two_things	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn parsing_a_location_between_two_things() {$/;"	f
+parsing_a_relative_location_for_a_thing	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn parsing_a_relative_location_for_a_thing() {$/;"	f
+parsing_an_absolute_location_for_a_thing	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn parsing_an_absolute_location_for_a_thing() {$/;"	f
+pretty_print	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn pretty_print(&self) -> String {$/;"	f
+pretty_print	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn pretty_print(&self) {$/;"	f
+read_puzzle_input	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn read_puzzle_input(path: &str) -> System {$/;"	f
+resolve	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn resolve(&mut self, values: HashMap<String, Coords>) {$/;"	f
+solve	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn solve(&mut self, target: &str) -> bool {$/;"	f
+solving_a_between_term	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn solving_a_between_term() {$/;"	f
+solving_a_relative_term	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn solving_a_relative_term() {$/;"	f
+solving_a_single_term_with_coeff_greater_than_1	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn solving_a_single_term_with_coeff_greater_than_1() {$/;"	f
+value	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn value(&self) -> Coords {$/;"	f
+value	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn value(&self, coords: Coords) -> Coords {$/;"	f
