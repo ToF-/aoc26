@@ -108,28 +108,35 @@ impl Equation {
                 },
                 2 => {
                     let other= self.terms[1].clone();
-                    if let Some(other_value) = values.get(&other.name) {
+                    if let Some(coords) = values.get(&other.name) {
                         let rhs = self.right_hand_side;
-                        self.right_hand_side = add_coords(rhs,other.value(*other_value));
+                        self.right_hand_side = add_coords(rhs,*coords);
                         self.terms = vec![Term::new(&term.name, 1.0)];
                     };
                 },
                 3 => {
                     let start= self.terms[1].clone();
                     let end = self.terms[2].clone();
-                    if let Some(start_value) = values.get(&start.name) {
+                    if let Some(start_coords) = values.get(&start.name) {
                         let rhs = self.right_hand_side;
-                        self.right_hand_side = add_coords(rhs, start.value(*start_value));
-                        if let Some(end_value) = values.get(&end.name) {
+                        self.right_hand_side = add_coords(rhs, *start_coords);
+                        if let Some(end_coords) = values.get(&end.name) {
                             let rhs = self.right_hand_side;
-                            self.right_hand_side = add_coords(rhs, end.value(*end_value));
-                            self.terms = vec![Term::new(&term.name, term.coeff)];
+                            self.right_hand_side = add_coords(rhs, *end_coords);
+                            self.right_hand_side = divide_coords(self.right_hand_side, 2.0);
+                            self.terms = vec![Term::new(&term.name, 1.0)];
                         } else {
                             self.terms = vec![
                                 Term::new(&term.name, term.coeff),
                                 Term::new(&end.name, end.coeff)];
                         }
-                    };
+                    } else if let Some(end_coords) = values.get(&end.name) {
+                        let rhs = self.right_hand_side;
+                        self.right_hand_side = add_coords(rhs, *end_coords);
+                        self.terms = vec![
+                            Term::new(&term.name, term.coeff),
+                            Term::new(&start.name, start.coeff)];
+                    }
                 },
                     _ => { panic!() },
             }
@@ -300,22 +307,22 @@ mod tests {
     }
     #[test]
     fn solving_a_single_term_with_coeff_greater_than_1() {
-        let line = "CSC is at 4,8";
+        let line = "A is at 4,8";
         let mut equation = Equation::from(line);
         equation.terms[0].coeff = 2.0;
-        assert_eq!(String::from("CSC:2 (4.0, 8.0)"), equation.pretty_print());
-        let values:  HashMap<String, Coords> = vec![(String::from("CSC"),(2.0, 4.0))].into_iter().collect();
+        assert_eq!(String::from("A:2 (4.0, 8.0)"), equation.pretty_print());
+        let values:  HashMap<String, Coords> = vec![].into_iter().collect();
         equation.resolve(values);
-        assert_eq!(String::from("CSC:1 (2.0, 4.0) SOLVED"), equation.pretty_print());
+        assert_eq!(String::from("A:1 (2.0, 4.0) SOLVED"), equation.pretty_print());
     }
     #[test]
     fn solving_a_relative_term() {
-        let line = "CSC is -127,+34 from TDC";
+        let line = "B is -4,+2 from A";
         let mut equation = Equation::from(line);
-        assert_eq!(String::from("CSC:1 TDC:-1 (-127.0, 34.0)"), equation.pretty_print());
-        let values:  HashMap<String, Coords> = vec![(String::from("TDC"),(2.0, 4.0))].into_iter().collect();
+        assert_eq!(String::from("B:1 A:-1 (-4.0, 2.0)"), equation.pretty_print());
+        let values:  HashMap<String, Coords> = vec![(String::from("A"),(2.0, 4.0))].into_iter().collect();
         equation.resolve(values);
-        assert_eq!(String::from("CSC:1 (-129.0, 30.0) SOLVED"), equation.pretty_print());
+        assert_eq!(String::from("B:1 (-2.0, 6.0) SOLVED"), equation.pretty_print());
     }
     #[test]
     fn solving_a_between_term() {
@@ -324,6 +331,24 @@ mod tests {
         assert_eq!(String::from("M:2 A:-1 B:-1 (0.0, 0.0)"), equation.pretty_print());
         let values:  HashMap<String, Coords> = vec![(String::from("B"),(2.0, 4.0)), (String::from("A"),(24.0,32.0))].into_iter().collect();
         equation.resolve(values);
-        assert_eq!(String::from("M:2 (-26.0, -36.0)"), equation.pretty_print());
+        assert_eq!(String::from("M:1 (13.0, 18.0) SOLVED"), equation.pretty_print());
+    }
+    #[test]
+    fn partially_solving_a_between_term_with_start_missing() {
+        let line = "M is between A and B";
+        let mut equation = Equation::from(line);
+        assert_eq!(String::from("M:2 A:-1 B:-1 (0.0, 0.0)"), equation.pretty_print());
+        let values:  HashMap<String, Coords> = vec![(String::from("B"),(2.0, 4.0))].into_iter().collect();
+        equation.resolve(values);
+        assert_eq!(String::from("M:2 A:-1 (2.0, 4.0)"), equation.pretty_print());
+    }
+    #[test]
+    fn partially_solving_a_between_term_with_end_missing() {
+        let line = "M is between A and B";
+        let mut equation = Equation::from(line);
+        assert_eq!(String::from("M:2 A:-1 B:-1 (0.0, 0.0)"), equation.pretty_print());
+        let values:  HashMap<String, Coords> = vec![(String::from("A"),(24.0, 32.0))].into_iter().collect();
+        equation.resolve(values);
+        assert_eq!(String::from("M:2 B:-1 (24.0, 32.0)"), equation.pretty_print());
     }
 }
