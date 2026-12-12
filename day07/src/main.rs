@@ -1,6 +1,5 @@
 use std::collections::HashMap;
 use std::collections::HashSet;
-use std::f64::EPSILON;
 use std::fs;
 
 type Coeff = f64;
@@ -41,38 +40,55 @@ struct Equation<'a> {
     right_hand_side: Coords,
 }
 
+const EPSILON: f64 = 0.00001;
 impl<'a> Equation<'a> {
     fn is_solved(&self) -> bool {
         self.terms.len() == 1
     }
 
-    fn eliminate(&mut self, solver: Equation<'a>) {
-        let pivot = solver.variable;
-        let coeff_pivot = solver.terms.get(pivot).unwrap();
-        if let Some(coeff) = self.terms.get(pivot) {
-            let factor = coeff / coeff_pivot;
-            println!(
-                "\telim : {} with\n\tsolv : {} x {}",
-                self.pretty_print(),
-                solver.pretty_print(),
-                factor
-            );
-            // multiply the solver equation by factor
-            for (name, coeff) in solver.terms {
-                *self.terms.entry(name).or_insert(0.0) -= factor * coeff;
-            }
-            self.right_hand_side.0 = self.right_hand_side.0 - factor * solver.right_hand_side.0;
-            self.right_hand_side.1 = self.right_hand_side.1 - factor * solver.right_hand_side.1;
+    fn eliminate(&mut self, variable: &str, pivot: Equation<'a>) {
+        if let Some(coeff_pivot) = pivot.terms.get(variable) {
+            if let Some(coeff) = self.terms.get(variable) {
+                let factor = coeff / coeff_pivot;
+                println!(
+                    "\tto solve : {} with\n\twith pivot : {} x {}",
+                    self.pretty_print(),
+                    pivot.pretty_print(),
+                    factor
+                );
+                // multiply the solver equation by factor
+                for (name, coeff) in pivot.terms {
+                    *self.terms.entry(name).or_insert(0.0) -= factor * coeff;
+                }
+                self.right_hand_side.0 = self.right_hand_side.0 - factor * pivot.right_hand_side.0;
+                self.right_hand_side.1 = self.right_hand_side.1 - factor * pivot.right_hand_side.1;
 
-            self.terms.remove(pivot);
-            self.terms.retain(|_, c| c.abs() > EPSILON);
-            println!("\tinto : {} ", self.pretty_print());
+                self.terms.remove(variable);
+                self.terms.retain(|_, c| c.abs() > EPSILON);
+                println!("\tresult : {}\n", self.pretty_print());
+                // if only remaining term has a coeff != 1.0 multiply equation by 1/factor
+                if self.terms.len() == 1 {
+                    let (name, coeff) = self.terms.iter_mut().next().unwrap();
+                    if *coeff != 1.0 {
+                        let factor = 1.0 / *coeff;
+                        *coeff *= factor;
+                        self.right_hand_side.0 = self.right_hand_side.0 * factor;
+                        self.right_hand_side.1 = self.right_hand_side.1 * factor;
+                        println!("\tresult : {}\n", self.pretty_print());
+                    }
+                };
+            }
         }
     }
     fn pretty_print(&self) -> String {
         let mut result: String = format!("{} : ", self.variable);
         for (name, coeff) in self.terms.clone() {
-            result.push_str(&format!("  {} {}  ", coeff, name))
+            let s_coeff = match coeff {
+                1.0 => "",
+                -1.0 => "-",
+                x => &format!("{}", coeff),
+            };
+            result.push_str(&format!("  {}{}  ", s_coeff, name))
         }
         result.push_str(&format!("{:?}", self.right_hand_side));
         result
@@ -115,51 +131,38 @@ fn parse_puzzle<'a>(contents: &'a str) -> Puzzle<'a> {
 }
 
 fn solve<'a>(puzzle: &'a Puzzle) -> System<'a> {
-    let mut solved_equations: HashMap<&'a str, Equation<'a>> = HashMap::new();
+    let mut pivot_equations: HashMap<&'a str, Equation<'a>> = HashMap::new();
     let mut equations: Vec<Equation> = Vec::new();
     for instruction in puzzle.iter() {
         let equation = Equation::from(instruction);
-        if equation.is_solved() {
-            solved_equations.insert(equation.variable, equation.clone());
-        };
+        pivot_equations.insert(equation.variable, equation.clone());
         equations.push(equation);
     }
-    let mut solving = true;
-    let mut count = 0;
-    while solving && count < 6 {
-        solving = false;
-        count += 1;
-        println!("ROUND {}", count);
-        let mut s = String::from("SOLVERS:");
-        for solver in solved_equations.clone().values() {
-            s.push_str(&format!("{} ", solver.variable));
-        }
-        println!("{}", s);
-        for solver in solved_equations.clone().values() {
-            for (index, mut eq) in equations.iter_mut().enumerate() {
-                if !eq.is_solved() {
-                    solving = true;
-                    let mut equation = eq.clone();
-                    eq.eliminate(solver.clone());
-                    if eq.is_solved() {
-                        solved_equations.insert(eq.variable, equation);
-                    }
-                }
-            }
-        }
+    for (index, mut eq) in equations.iter_mut().enumerate() {
+        for (pivot_variable, pivot_equation) in &pivot_equations {
+            eq.eliminate(pivot_variable, pivot_equation.clone());
+        };
+        let Some(&pivot_variable) = eq.terms.keys().next() else {
+            continue;
+        };
+        for equation in pivot_equations.values_mut() {
+            equation.eliminate(pivot_variable, eq.clone());
+        };
+        pivot_equations.insert(pivot_variable, eq.clone());
     }
     System {
-        solved: solved_equations,
+        solved: pivot_equations.clone(),
     }
 }
 
 fn main() {
-    // let path = "testdata/input.txt";
-    let path = "testdata/sample.txt";
+    let path = "testdata/input.txt";
+    // let path = "testdata/sample.txt";
     let contents = fs::read_to_string(path).expect(&format!("can't read file {}", path));
     let puzzle = parse_puzzle(&contents);
     let system = solve(&puzzle);
-    println!("{:?}", system.solved);
+    println!("{}", system.solved.get("SHOVEL").unwrap().pretty_print());
+    println!("{}", system.solved.get("X").unwrap().pretty_print());
 }
 
 #[cfg(test)]
