@@ -46,12 +46,12 @@ impl<'a> Equation<'a> {
         self.terms.len() == 1
     }
 
-    fn eliminate(&mut self, variable: &str, pivot: Equation<'a>) {
+    fn eliminate(&mut self, variable: &str, pivot: &Equation<'a>) {
         if let Some(coeff_pivot) = pivot.terms.get(variable) {
             if let Some(coeff) = self.terms.get(variable) {
                 let factor = coeff / coeff_pivot;
                 // multiply the solver equation by factor
-                for (name, coeff) in pivot.terms {
+                for (name, coeff) in &pivot.terms {
                     *self.terms.entry(name).or_insert(0.0) -= factor * coeff;
                 }
                 self.right_hand_side.0 = self.right_hand_side.0 - factor * pivot.right_hand_side.0;
@@ -84,6 +84,29 @@ impl<'a> Equation<'a> {
         }
         result.push_str(&format!("{:?}", self.right_hand_side));
         result
+    }
+}
+
+fn solve<'a>(puzzle: &'a Puzzle) -> System<'a> {
+    let mut pivot_equations: HashMap<&'a str, Equation<'a>> = HashMap::new();
+    for instruction in puzzle.iter() {
+        let mut equation = Equation::from(instruction);
+        for (pivot_variable, pivot_equation) in &pivot_equations {
+            equation.eliminate(pivot_variable, &pivot_equation.clone());
+        }
+
+        let Some(&pivot_variable) = equation.terms.keys().next() else {
+            continue;
+        };
+
+        for pivot_equation in pivot_equations.values_mut() {
+            pivot_equation.eliminate(pivot_variable, &equation);
+        }
+        pivot_equations.insert(pivot_variable, equation.clone());
+        println!("{}", &equation.pretty_print());
+    }
+    System {
+        solved: pivot_equations.clone(),
     }
 }
 
@@ -122,41 +145,14 @@ fn parse_puzzle<'a>(contents: &'a str) -> Puzzle<'a> {
         .clone()
 }
 
-fn solve<'a>(puzzle: &'a Puzzle) -> System<'a> {
-    let mut pivot_equations: HashMap<&'a str, Equation<'a>> = HashMap::new();
-    let mut equations: Vec<Equation> = Vec::new();
-    println!("number of equations: {}", puzzle.len());
-    for instruction in puzzle.iter() {
-        let equation = Equation::from(instruction);
-        pivot_equations.insert(equation.variable, equation.clone());
-        equations.push(equation);
-    }
-    for (index, mut eq) in equations.iter_mut().enumerate() {
-        for (pivot_variable, pivot_equation) in &pivot_equations {
-            eq.eliminate(pivot_variable, pivot_equation.clone());
-        };
-        let Some(&pivot_variable) = eq.terms.keys().next() else {
-            continue;
-        };
-        for equation in pivot_equations.values_mut() {
-            equation.eliminate(pivot_variable, eq.clone());
-        };
-        pivot_equations.insert(pivot_variable, eq.clone());
-    }
-    System {
-        solved: pivot_equations.clone(),
-    }
-}
-
 fn main() {
     let path = "testdata/input.txt";
     // let path = "testdata/sample.txt";
     let contents = fs::read_to_string(path).expect(&format!("can't read file {}", path));
     let puzzle = parse_puzzle(&contents);
-    println!("number of instructions: {}", puzzle.len());
     let system = solve(&puzzle);
-    println!("{}", system.solved.get("SHOVEL").unwrap().pretty_print());
-    println!("{}", system.solved.get("X").unwrap().pretty_print());
+    println!("{:?}", system.solved.get("SHOVEL"));
+    println!("{:?}", system.solved.get("X"));
 }
 
 #[cfg(test)]
