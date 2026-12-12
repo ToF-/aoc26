@@ -4,19 +4,20 @@
 !_TAG_PROGRAM_NAME	Exuberant Ctags	//
 !_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
 !_TAG_PROGRAM_VERSION	5.8	//
-Coeff	/Users/tof/Coding/aoc26/day07/src/main.rs	/^type Coeff = f64;$/;"	T
-Coords	/Users/tof/Coding/aoc26/day07/src/main.rs	/^type Coords = (f64, f64);$/;"	T
-Equation	/Users/tof/Coding/aoc26/day07/src/main.rs	/^struct Equation<'a> {$/;"	s
-Instruction	/Users/tof/Coding/aoc26/day07/src/main.rs	/^enum Instruction<'a> {$/;"	g
-Puzzle	/Users/tof/Coding/aoc26/day07/src/main.rs	/^type Puzzle<'a> = Vec<Instruction<'a>>;$/;"	T
-System	/Users/tof/Coding/aoc26/day07/src/main.rs	/^struct System<'a> {$/;"	s
-eliminate	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn eliminate(&mut self, solver: Equation) {$/;"	f
-equation_from_instruction	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn equation_from_instruction() {$/;"	f
-from	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn from(instruction: &Instruction<'a>) -> Self {$/;"	f
-from_str	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn from_str(s: &'a str) -> Self {$/;"	f
-is_solved	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn is_solved(&self) -> bool {$/;"	f
-main	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn main() {$/;"	f
-parse_coords	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn parse_coords(s: &str) -> Coords {$/;"	f
-parse_puzzle	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn parse_puzzle<'a>(contents: &'a str) -> Puzzle<'a> {$/;"	f
-parsing_an_instruction	/Users/tof/Coding/aoc26/day07/src/main.rs	/^    fn parsing_an_instruction() {$/;"	f
-solve	/Users/tof/Coding/aoc26/day07/src/main.rs	/^fn solve<'a>(puzzle: &'a Puzzle) -> System<'a> {$/;"	f
+Coeff	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^type Coeff = f64;$/;"	T
+Coords	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^type Coords = (f64, f64);$/;"	T
+Equation	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^struct Equation<'a> {$/;"	s
+Instruction	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^enum Instruction<'a> {$/;"	g
+Puzzle	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^type Puzzle<'a> = Vec<Instruction<'a>>;$/;"	T
+System	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^struct System<'a> {$/;"	s
+eliminate	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn eliminate(&mut self, solver: Equation<'a>) {$/;"	f
+equation_from_instruction	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn equation_from_instruction() {$/;"	f
+from	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn from(instruction: &Instruction<'a>) -> Self {$/;"	f
+from_str	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn from_str(s: &'a str) -> Self {$/;"	f
+is_solved	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn is_solved(&self) -> bool {$/;"	f
+main	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn main() {$/;"	f
+parse_coords	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn parse_coords(s: &str) -> Coords {$/;"	f
+parse_puzzle	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn parse_puzzle<'a>(contents: &'a str) -> Puzzle<'a> {$/;"	f
+parsing_an_instruction	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn parsing_an_instruction() {$/;"	f
+pretty_print	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^    fn pretty_print(&self) -> String {$/;"	f
+solve	/Users/christophethibaut/Coding/aoc26/day07/src/main.rs	/^fn solve<'a>(puzzle: &'a Puzzle) -> System<'a> {$/;"	f

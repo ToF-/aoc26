@@ -43,24 +43,43 @@ struct Equation<'a> {
 
 impl<'a> Equation<'a> {
     fn is_solved(&self) -> bool {
-        self.terms.len() == 1 && *self.terms.get(self.variable).unwrap() == 1.0
+        self.terms.len() == 1
     }
 
-    fn eliminate(&mut self, solver: Equation) {
+    fn eliminate(&mut self, solver: Equation<'a>) {
         let pivot = solver.variable;
         let coeff_pivot = solver.terms.get(pivot).unwrap();
         if let Some(coeff) = self.terms.get(pivot) {
-            println!("\telim : {:?} …", self);
             let factor = coeff / coeff_pivot;
-            for (name, coeff) in self.terms.clone() {
+            println!(
+                "\telim : {:?} …\t with factor: {}",
+                self.pretty_print(),
+                factor
+            );
+            for (name, coeff) in solver.terms {
                 *self.terms.entry(name).or_insert(0.0) -= factor * coeff;
             }
             self.right_hand_side.0 -= factor * solver.right_hand_side.0;
             self.right_hand_side.1 -= factor * solver.right_hand_side.1;
             self.terms.remove(pivot);
             self.terms.retain(|_, c| c.abs() > EPSILON);
-            println!("\tinto : {:?} ", self);
+            if self.terms.len() == 1
+                && let Some((_,coeff)) = self.terms.iter().next()
+                && *coeff > 1.0
+            {
+                self.right_hand_side.0 -= solver.right_hand_side.0 / *coeff;
+                self.right_hand_side.1 -= solver.right_hand_side.1 / *coeff;
+            }
+            println!("\tinto : {:?} ", self.pretty_print());
         }
+    }
+    fn pretty_print(&self) -> String {
+        let mut result: String = format!("{} : ", self.variable);
+        for (name, coeff) in self.terms.clone() {
+            result.push_str(&format!("  {} {}  ", coeff, name))
+        }
+        result.push_str(&format!("{:?}", self.right_hand_side));
+        result
     }
 }
 
@@ -110,16 +129,26 @@ fn solve<'a>(puzzle: &'a Puzzle) -> System<'a> {
         equations.push(equation);
     }
     let mut solving = true;
-    while solving {
+    let mut count = 0;
+    while solving && count < 4 {
         solving = false;
-        for solved_equation in solved_equations.clone().values() {
-            println!("solver: {:?}", &solved_equation);
-            for eq in equations.iter().filter(|eq| !eq.is_solved()) {
-                let mut equation = eq.clone();
-                equation.eliminate(solved_equation.clone());
-                if equation.is_solved() {
-                    solved_equations.insert(equation.variable, equation);
+        count += 1;
+        println!("ROUND {}", count);
+        let mut s = String::from("SOLVERS:");
+        for solver in solved_equations.clone().values() {
+            s.push_str(&format!("{} ", solver.variable));
+        }
+        println!("{}", s);
+        for solver in solved_equations.clone().values() {
+            println!("solver: {:?}", &solver.pretty_print());
+            for (index, mut eq) in equations.iter_mut().enumerate() {
+                if !eq.is_solved() {
                     solving = true;
+                    let mut equation = eq.clone();
+                    eq.eliminate(solver.clone());
+                    if eq.is_solved() {
+                        solved_equations.insert(eq.variable, equation);
+                    }
                 }
             }
         }
