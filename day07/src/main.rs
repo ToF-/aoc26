@@ -50,12 +50,6 @@ impl<'a> Equation<'a> {
         if let Some(coeff_pivot) = pivot.terms.get(variable) {
             if let Some(coeff) = self.terms.get(variable) {
                 let factor = coeff / coeff_pivot;
-                println!(
-                    "\tto solve : {} with\n\twith pivot : {} x {}",
-                    self.pretty_print(),
-                    pivot.pretty_print(),
-                    factor
-                );
                 // multiply the solver equation by factor
                 for (name, coeff) in pivot.terms {
                     *self.terms.entry(name).or_insert(0.0) -= factor * coeff;
@@ -65,7 +59,6 @@ impl<'a> Equation<'a> {
 
                 self.terms.remove(variable);
                 self.terms.retain(|_, c| c.abs() > EPSILON);
-                println!("\tresult : {}\n", self.pretty_print());
                 // if only remaining term has a coeff != 1.0 multiply equation by 1/factor
                 if self.terms.len() == 1 {
                     let (name, coeff) = self.terms.iter_mut().next().unwrap();
@@ -74,7 +67,6 @@ impl<'a> Equation<'a> {
                         *coeff *= factor;
                         self.right_hand_side.0 = self.right_hand_side.0 * factor;
                         self.right_hand_side.1 = self.right_hand_side.1 * factor;
-                        println!("\tresult : {}\n", self.pretty_print());
                     }
                 };
             }
@@ -133,6 +125,7 @@ fn parse_puzzle<'a>(contents: &'a str) -> Puzzle<'a> {
 fn solve<'a>(puzzle: &'a Puzzle) -> System<'a> {
     let mut pivot_equations: HashMap<&'a str, Equation<'a>> = HashMap::new();
     let mut equations: Vec<Equation> = Vec::new();
+    println!("number of equations: {}", puzzle.len());
     for instruction in puzzle.iter() {
         let equation = Equation::from(instruction);
         pivot_equations.insert(equation.variable, equation.clone());
@@ -160,6 +153,7 @@ fn main() {
     // let path = "testdata/sample.txt";
     let contents = fs::read_to_string(path).expect(&format!("can't read file {}", path));
     let puzzle = parse_puzzle(&contents);
+    println!("number of instructions: {}", puzzle.len());
     let system = solve(&puzzle);
     println!("{}", system.solved.get("SHOVEL").unwrap().pretty_print());
     println!("{}", system.solved.get("X").unwrap().pretty_print());
@@ -190,18 +184,18 @@ mod tests {
     }
     #[test]
     fn equation_from_instruction() {
-        let equation = Equation::from(Instruction::from_str("A is at 23,-17"));
+        let equation = Equation::from(&Instruction::from_str("A is at 23,-17"));
         assert_eq!(1, equation.terms.len());
         assert_eq!(1.0, *equation.terms.get("A").unwrap());
         assert_eq!((23.0, -17.0), equation.right_hand_side);
 
-        let equation = Equation::from(Instruction::from_str("C is 10,15 from D"));
+        let equation = Equation::from(&Instruction::from_str("C is 10,15 from D"));
         assert_eq!(2, equation.terms.len());
         assert_eq!(1.0, *equation.terms.get("C").unwrap());
         assert_eq!(-1.0, *equation.terms.get("D").unwrap());
         assert_eq!((10.0, 15.0), equation.right_hand_side);
 
-        let equation = Equation::from(Instruction::from_str("E is between F and G"));
+        let equation = Equation::from(&Instruction::from_str("E is between F and G"));
         assert_eq!(3, equation.terms.len());
         assert_eq!(2.0, *equation.terms.get("E").unwrap());
         assert_eq!(-1.0, *equation.terms.get("F").unwrap());
