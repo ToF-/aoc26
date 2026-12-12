@@ -1,3 +1,4 @@
+use std::fs;
 use std::collections::HashSet;
 use std::collections::HashMap;
 
@@ -9,7 +10,7 @@ fn parse_coords(s: &str) -> Coords {
     (x.parse().unwrap(), y.parse().unwrap())
 }
 
-#[derive(Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 enum Instruction<'a> {
     At(&'a str, Coords),
     From(&'a str, Coords, &'a str),
@@ -29,7 +30,7 @@ impl<'a> Instruction<'a> {
 
 }
 
-type Puzzle<'a> = HashMap<&'a str, HashSet<Instruction<'a>>>;
+type Puzzle<'a> = Vec<Instruction<'a>>;
 
 struct Equation<'a> {
     terms: HashMap<&'a str,Coeff>,
@@ -54,8 +55,22 @@ struct System<'a> {
     equations: HashMap<&'a str, Equation<'a>>
 }
 
+fn parse_puzzle<'a>(contents: &'a str) -> Puzzle<'a> {
+    contents.lines()
+    .map(|line| {
+        Instruction::from_str(line)
+    })
+    .collect::<Puzzle>()
+        .clone()
+}
+
 fn main() {
-    println!("hello world!");
+    // let path = "testdata/input.txt";
+    let path = "testdata/sample.txt";
+    let contents = fs::read_to_string(path)
+        .expect(&format!("can't read fie {}", path));
+    let puzzle = parse_puzzle(&contents);
+    dbg!(&puzzle);
 }
 
 
