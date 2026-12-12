@@ -52,25 +52,21 @@ impl<'a> Equation<'a> {
         if let Some(coeff) = self.terms.get(pivot) {
             let factor = coeff / coeff_pivot;
             println!(
-                "\telim : {:?} …\t with factor: {}",
+                "\telim : {} with\n\tsolv : {} x {}",
                 self.pretty_print(),
+                solver.pretty_print(),
                 factor
             );
+            // multiply the solver equation by factor
             for (name, coeff) in solver.terms {
                 *self.terms.entry(name).or_insert(0.0) -= factor * coeff;
             }
-            self.right_hand_side.0 -= factor * solver.right_hand_side.0;
-            self.right_hand_side.1 -= factor * solver.right_hand_side.1;
+            self.right_hand_side.0 = self.right_hand_side.0 - factor * solver.right_hand_side.0;
+            self.right_hand_side.1 = self.right_hand_side.1 - factor * solver.right_hand_side.1;
+
             self.terms.remove(pivot);
             self.terms.retain(|_, c| c.abs() > EPSILON);
-            if self.terms.len() == 1
-                && let Some((_,coeff)) = self.terms.iter().next()
-                && *coeff > 1.0
-            {
-                self.right_hand_side.0 -= solver.right_hand_side.0 / *coeff;
-                self.right_hand_side.1 -= solver.right_hand_side.1 / *coeff;
-            }
-            println!("\tinto : {:?} ", self.pretty_print());
+            println!("\tinto : {} ", self.pretty_print());
         }
     }
     fn pretty_print(&self) -> String {
@@ -130,7 +126,7 @@ fn solve<'a>(puzzle: &'a Puzzle) -> System<'a> {
     }
     let mut solving = true;
     let mut count = 0;
-    while solving && count < 4 {
+    while solving && count < 6 {
         solving = false;
         count += 1;
         println!("ROUND {}", count);
@@ -140,7 +136,6 @@ fn solve<'a>(puzzle: &'a Puzzle) -> System<'a> {
         }
         println!("{}", s);
         for solver in solved_equations.clone().values() {
-            println!("solver: {:?}", &solver.pretty_print());
             for (index, mut eq) in equations.iter_mut().enumerate() {
                 if !eq.is_solved() {
                     solving = true;
