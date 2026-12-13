@@ -7,10 +7,15 @@
 LENGTH	/Users/tof/Coding/aoc26/day08/src/main.rs	/^const LENGTH: usize = 16;$/;"	c
 SEED	/Users/tof/Coding/aoc26/day08/src/main.rs	/^const SEED: &str = "bdmwrvhq";$/;"	c
 START	/Users/tof/Coding/aoc26/day08/src/main.rs	/^const START: usize = 1514;$/;"	c
+byte_at	/Users/tof/Coding/aoc26/day08/src/main.rs	/^fn byte_at(seed: &[u8], pos: usize) -> u8 {$/;"	f
 extend	/Users/tof/Coding/aoc26/day08/src/main.rs	/^fn extend(seed: &str, step: usize) -> String {$/;"	f
 extending_seed	/Users/tof/Coding/aoc26/day08/src/main.rs	/^    fn extending_seed() {$/;"	f
 extending_seed_until_long_enough	/Users/tof/Coding/aoc26/day08/src/main.rs	/^    fn extending_seed_until_long_enough() {$/;"	f
 extends	/Users/tof/Coding/aoc26/day08/src/main.rs	/^fn extends(seed: &str, start: usize, length: usize) -> String {$/;"	f
+fast_password	/Users/tof/Coding/aoc26/day08/src/main.rs	/^fn fast_password(s: &str, start: usize, length: usize) -> String {$/;"	f
+finding_byte_at_position	/Users/tof/Coding/aoc26/day08/src/main.rs	/^    fn finding_byte_at_position() {$/;"	f
 main	/Users/tof/Coding/aoc26/day08/src/main.rs	/^fn main() {$/;"	f
 password	/Users/tof/Coding/aoc26/day08/src/main.rs	/^fn password(seed: &str, start: usize, length: usize) -> String {$/;"	f
 password_from_extended_seed	/Users/tof/Coding/aoc26/day08/src/main.rs	/^    fn password_from_extended_seed() {$/;"	f
+solving_part_1	/Users/tof/Coding/aoc26/day08/src/main.rs	/^    fn solving_part_1() {$/;"	f
+solving_part_2	/Users/tof/Coding/aoc26/day08/src/main.rs	/^    fn solving_part_2() {$/;"	f
