@@ -1,0 +1,16 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_PROGRAM_AUTHOR	Darren Hiebert	/dhiebert@users.sourceforge.net/
+!_TAG_PROGRAM_NAME	Exuberant Ctags	//
+!_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
+!_TAG_PROGRAM_VERSION	5.8	//
+LENGTH	/Users/tof/Coding/aoc26/day08/src/main.rs	/^const LENGTH: usize = 16;$/;"	c
+SEED	/Users/tof/Coding/aoc26/day08/src/main.rs	/^const SEED: &str = "bdmwrvhq";$/;"	c
+START	/Users/tof/Coding/aoc26/day08/src/main.rs	/^const START: usize = 1514;$/;"	c
+extend	/Users/tof/Coding/aoc26/day08/src/main.rs	/^fn extend(seed: &str, step: usize) -> String {$/;"	f
+extending_seed	/Users/tof/Coding/aoc26/day08/src/main.rs	/^    fn extending_seed() {$/;"	f
+extending_seed_until_long_enough	/Users/tof/Coding/aoc26/day08/src/main.rs	/^    fn extending_seed_until_long_enough() {$/;"	f
+extends	/Users/tof/Coding/aoc26/day08/src/main.rs	/^fn extends(seed: &str, start: usize, length: usize) -> String {$/;"	f
+main	/Users/tof/Coding/aoc26/day08/src/main.rs	/^fn main() {$/;"	f
+password	/Users/tof/Coding/aoc26/day08/src/main.rs	/^fn password(seed: &str, start: usize, length: usize) -> String {$/;"	f
+password_from_extended_seed	/Users/tof/Coding/aoc26/day08/src/main.rs	/^    fn password_from_extended_seed() {$/;"	f
